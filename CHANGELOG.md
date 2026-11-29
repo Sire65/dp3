@@ -1,3 +1,12 @@
+## Build 332 RC – Folgetagsplan-Push an die Club App übergeben (DP2-F-PUSH-NIGHT-OFF)
+
+Wunsch Hansi 29.11.2026: Die Push an jedes Mitglied mit seinen Diensten („Automatischer Folgetagsplan“, Nachtversand) übernimmt die Club App. KC DP2 sendet sie nicht mehr.
+
+- `src/adapters/push.js`: `publishPreview()` stellt keine Nachtversand-Daten mehr bereit (`state.nightPlanOwner='club-app'`, Ergebnis `handed_over`). Bisherige Funktion bleibt als `publishPreviewDp2` erhalten und ist mit `nightPlanOwner='dp2'` wieder aktivierbar.
+- `src/ui/role-ux.js`: Push-Center (Admin) zeigt statt der Nachtversand-Einstellungen den Hinweis „sendet die Club App“. Ist der alte DP2-Nachtversand serverseitig noch eingeschaltet, erscheint eine Warnung mit Knopf „DP2-Nachtversand ausschalten“ (mit Audit-Eintrag).
+- Unverändert: Pushs zu Planveröffentlichung, Planänderung, Tausch, Vertretung, Bereitschaft, Wunschfrist, Ist-Zeit und Admin-Push-Ereignisse.
+- Neuer Test `tools/test-push-night-handover.mjs` (in `npm run test:smoke`).
+
 ## Build 331 RC – Veröffentlichungspaket vor Aktivierung prüfen
 
 Die Veröffentlichung wartet explizit auf das hochgeladene GitHub-Pages-Paket und bricht bei ausbleibender Bereitstellung ab. Der Ablauf darf die eigenen Build-Artefakte lesen. Geräteschlüssel-Anzeige aus Build 330 unverändert enthalten.
