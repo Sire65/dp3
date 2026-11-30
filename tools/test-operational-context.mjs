@@ -16,3 +16,11 @@ o.state.forecast.get(day.date).fetchedAt='2000-01-01T00:00:00Z';assert.match(o.f
 assert.throws(()=>o.validProgram({...payload,eventId:'foreign'}));assert.throws(()=>o.validProgram({...payload,programPublication:{published:false}}));assert.throws(()=>o.validProgram({...payload,program:[{date:day.date,title:'Bad',start:19,end:17}]}));
 K.auth.has=()=>false;const n=requests.length;await o.refresh({force:true});assert.equal(requests.length,n,'no polling before authorized session');
 const html=await fs.readFile(new URL('../index.html',import.meta.url),'utf8');assert(html.includes('<script defer src="src/adapters/operational-context.js'));console.log('PASS operational context: real sources, no plan writes, partial forecast, manual overrides, stale/offline, publication gate, missing end, concurrent refresh.');
+
+// The day publication must use the same validated manager program as the on-screen context.
+K.configuration={applyDaySettings(){},ensureDemand:()=>[]};K.baseRequirementFor=()=>({total:3,front:2,back:1});K.days=[{...day,start:10,end:23}];
+vm.runInNewContext(await fs.readFile(new URL('../src/core/days-publish-bridge.js',import.meta.url),'utf8'),{window:{KCDP:K},Date,Intl,Number,Set});
+const validPub=o.validProgram(payload);o.state.publication={...validPub,updatedAt:new Date().toISOString()};
+const row=K.daysPublishBridge.buildRows()[0];assert.equal(row.program.length,2,'publication includes validated manager events');assert.equal(row.program[0].title,'Band');assert.equal(row.program[1].end,null,'unknown end stays unknown');assert.equal(K.days[0].program.length,0,'local day remains unchanged');assert.equal(row.demand.reduce((n,r)=>n+(r.end-r.start)*r.total,0),39,'base demand unchanged');
+o.state.publication=null;assert.equal(K.daysPublishBridge.buildRows()[0].program.length,0,'no invented program without publication');
+console.log('PASS program publication: same validated context as display; missing end, fallback, base demand and local data preserved.');

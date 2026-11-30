@@ -1,6 +1,6 @@
 ## Build 332 RC – Schlüsselanzeige zuverlässig veröffentlichen
 
-GitHub Pages wird erst in einem getrennten, vom erfolgreichen Verpacken abhängigen Job aktiviert. Das verhindert die unmittelbar nach dem Upload fehlgeschlagene Artefakterkennung des Veröffentlichungsschritts. Augen-Schalter und kurze Zeichenanzeige aus Build 330 enthalten. Keine Planungsdaten geändert.
+GitHub Pages wird erst in einem getrennten, vom erfolgreichen Verpacken abhängigen Job aktiviert. Das verhindert die unmittelbar nach dem Upload fehlgeschlagene Artefakterkennung des Veröffentlichungsschritts. Augen-Schalter und kurze Zeichenanzeige aus Build 330 enthalten. Keine Planungsdaten geändert. Die Tagesübergabe gibt außerdem das freigegebene PC-Manager-Programm aus derselben Quelle wie die Bildschirmanzeige weiter; Bedarf und Dienste bleiben unverändert.
 
 ## Build 331 RC – Veröffentlichungspaket vor Aktivierung prüfen
 
