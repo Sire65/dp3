@@ -16,10 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify-and-package:
     runs-on: ubuntu-latest
     steps:
       - name: Repository laden
@@ -76,6 +73,13 @@ jobs:
           echo "Veröffentlichungspaket nicht rechtzeitig verfügbar. Die bisherige Version bleibt aktiv."
           exit 1
 
+  deploy:
+    needs: verify-and-package
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: GitHub Pages veröffentlichen
         id: deployment
         uses: actions/deploy-pages@v4
