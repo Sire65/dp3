@@ -65,7 +65,7 @@
   function runtimeType(file,fallback){const ext=installPath(file).split('.').pop().toLowerCase();return ({html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2',pdf:'application/pdf',wav:'audio/wav',mp3:'audio/mpeg'})[ext]||fallback||'application/octet-stream';}
   async function fetchFile(file,onChunk,manifest){
     const source=downloadPath(file),url=LOCAL_REPO_HOST?new URL(source,'https://raw.githubusercontent.com/Sire65/dp3/'+manifest.sourceCommit+'/update-manifest.json').toString():sameOriginUrl(source,true),r=await fetch(url,{cache:'no-store'});
-    if(!r.ok)throw new Error(`${installPath(file)}: HTTP ${r.status}`);
+    if(!r.ok){const e=new Error(`${installPath(file)}: HTTP ${r.status}`);if(!RETRYABLE_HTTP.has(r.status))e.kcNoRetry=true;throw e;}
     const chunks=[];let loaded=0;
     if(r.body?.getReader){
       const reader=r.body.getReader();
@@ -74,6 +74,42 @@
       return {buffer:out.buffer,type:runtimeType(file,r.headers.get('content-type'))};
     }
     const buffer=await r.arrayBuffer();onChunk(buffer.byteLength);return {buffer,type:runtimeType(file,r.headers.get('content-type'))};
+  }
+  // KC-DP-UPDATE-DOWNLOAD-RETRY (Build 333): kurze Verbindungsabbrüche brechen das Update nicht mehr sofort ab.
+  const DOWNLOAD_RETRY_DELAYS_MS=[1000,3000,6000];
+  const RETRYABLE_HTTP=new Set([408,425,429,500,502,503,504]);
+  function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+  function waitForOnline(maxMs){if(navigator.onLine!==false)return Promise.resolve();return new Promise(resolve=>{const done=()=>{clearTimeout(timer);window.removeEventListener('online',done);resolve();};const timer=setTimeout(done,maxMs);window.addEventListener('online',done);});}
+  function retryableDownloadError(error){return !error?.kcNoRetry;}
+  async function fetchFileWithRetry(file,onChunk,manifest,attemptsOut,beforeRetry){
+    let lastError=null;
+    for(let attempt=0;attempt<=DOWNLOAD_RETRY_DELAYS_MS.length;attempt++){
+      attemptsOut.count=attempt+1;let counted=0;
+      try{return await fetchFile(file,n=>{counted+=n;onChunk(n);},manifest);}
+      catch(error){
+        lastError=error;if(counted)onChunk(-counted);
+        if(!retryableDownloadError(error)||attempt===DOWNLOAD_RETRY_DELAYS_MS.length)break;
+        window.dispatchEvent(new CustomEvent('KC_DP_UPDATE_PROGRESS',{detail:{phase:'retry',file:installPath(file),attempt:attempt+2,attempts:DOWNLOAD_RETRY_DELAYS_MS.length+1,message:error?.message||String(error)}}));
+        await waitForOnline(20000);await wait(DOWNLOAD_RETRY_DELAYS_MS[attempt]);await beforeRetry?.();
+      }
+    }
+    throw lastError;
+  }
+  async function cachedVerifiedFile(cache,file){
+    if(!file.sha256)return null;
+    try{const hit=await cache.match(sameOriginUrl(installPath(file),false));if(!hit||hit.headers.get('X-KC-DP-SHA256')!==String(file.sha256))return null;
+      const buffer=await hit.arrayBuffer(),verified=canonicalVerifiedBuffer(file,buffer);
+      if(Number(file.bytes||0)>0&&Math.abs(verified.byteLength-Number(file.bytes))>4)return null;
+      return (await sha256(verified)).toLowerCase()===String(file.sha256).toLowerCase()?buffer:null;
+    }catch(_){return null;}
+  }
+  function downloadInterruptedError(error,file,index,count,attempts){
+    const network=!error?.kcNoRetry&&!/HTTP \d+/.test(String(error?.message||''));
+    const where=`${installPath(file)} (Datei ${index} von ${count})`;
+    const text=network
+      ?`Verbindung unterbrochen beim Laden von ${where}, auch nach ${attempts} Versuchen. Bereits geprüfte Dateien bleiben vorgemerkt. Bitte im stabilen WLAN erneut versuchen.`
+      :`Update-Datei ${where} konnte nach ${attempts} Versuchen nicht geladen werden: ${error?.message||error}`;
+    const wrapped=new Error(text);wrapped.kcDownload={file:installPath(file),index,count,attempts,originalMessage:String(error?.message||error),network};return wrapped;
   }
   const STAGING_CACHE='kc-dp-release-meta-v1';
   const STAGING_URL=new URL('__kc_dp_update_staging__',new URL('./',location.href)).href;
@@ -95,7 +131,9 @@
       if(i%16===0)await holdStagingCache(cacheName);
       const file=files[i];
       const onChunk=n=>{state.downloadedBytes+=n;const elapsed=Math.max(.1,(performance.now()-started)/1000),rate=state.downloadedBytes/elapsed,remaining=Math.max(0,total-state.downloadedBytes),eta=rate>0?remaining/rate:Infinity;window.dispatchEvent(new CustomEvent('KC_DP_UPDATE_PROGRESS',{detail:{phase:'download',file:installPath(file),index:i+1,count:files.length,downloaded:state.downloadedBytes,total,percent:total?Math.min(99,Math.round(state.downloadedBytes/total*100)):0,rate,eta}}));};
-      const {buffer,type}=await fetchFile(file,onChunk,manifest),verifiedBuffer=canonicalVerifiedBuffer(file,buffer);
+      const resumed=await cachedVerifiedFile(cache,file);if(resumed){onChunk(resumed.byteLength);continue;}
+      const attempts={count:0};let fetched;try{fetched=await fetchFileWithRetry(file,onChunk,manifest,attempts,()=>holdStagingCache(cacheName));}catch(error){throw downloadInterruptedError(error,file,i+1,files.length,attempts.count);}
+      const {buffer,type}=fetched,verifiedBuffer=canonicalVerifiedBuffer(file,buffer);
       if(Number(file.bytes||0)>0&&Math.abs(verifiedBuffer.byteLength-Number(file.bytes))>4)throw new Error(`${installPath(file)}: Dateigröße stimmt nicht mit dem Release überein.`);
       if(file.sha256){state.phase='verify';window.dispatchEvent(new CustomEvent('KC_DP_UPDATE_PROGRESS',{detail:{phase:'verify',file:installPath(file),index:i+1,count:files.length,downloaded:state.downloadedBytes,total,percent:total?Math.min(99,Math.round(state.downloadedBytes/total*100)):0,eta:0}}));const hash=await sha256(verifiedBuffer);if(hash.toLowerCase()!==String(file.sha256).toLowerCase())throw new Error(`${installPath(file)}: SHA-256-Integritätsprüfung fehlgeschlagen (ist ${hash.slice(0,12)}…, erwartet ${String(file.sha256).slice(0,12)}…).`);}
       await cache.put(sameOriginUrl(installPath(file),false),new Response(buffer,{status:200,headers:{'Content-Type':type,'Content-Length':String(buffer.byteLength),'X-KC-DP-Release':manifest.version,'X-KC-DP-SHA256':file.sha256||''}}));
@@ -141,7 +179,7 @@
 
   function makeErrorReport(error,target,phase){
     const nav=navigator||{};
-    return {reportId:reportId(),type:'update_failure',at:new Date().toISOString(),appRelease:CURRENT_RELEASE,targetRelease:target?.version||null,targetBuild:target?.build||null,currentBuild:window.KC_DP_BUILD||null,phase:phase||state.phase||'unknown',message:error?.message||String(error),stack:String(error?.stack||'').slice(0,5000),online:nav.onLine,userAgent:String(nav.userAgent||'').slice(0,1000),language:nav.language||null,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio||1},page:{origin:location.origin,path:location.pathname},serviceWorker:{supported:'serviceWorker'in nav,controller:!!nav.serviceWorker?.controller,scriptURL:nav.serviceWorker?.controller?.scriptURL||null,engine:state.workerInfo||null,activation:state.activation||null},cacheNames:[],role:K.currentUser?.role||null};
+    return {reportId:reportId(),type:'update_failure',at:new Date().toISOString(),appRelease:CURRENT_RELEASE,targetRelease:target?.version||null,targetBuild:target?.build||null,currentBuild:window.KC_DP_BUILD||null,phase:phase||state.phase||'unknown',message:error?.message||String(error),download:error?.kcDownload||null,stack:String(error?.stack||'').slice(0,5000),online:nav.onLine,userAgent:String(nav.userAgent||'').slice(0,1000),language:nav.language||null,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio||1},page:{origin:location.origin,path:location.pathname},serviceWorker:{supported:'serviceWorker'in nav,controller:!!nav.serviceWorker?.controller,scriptURL:nav.serviceWorker?.controller?.scriptURL||null,engine:state.workerInfo||null,activation:state.activation||null},cacheNames:[],role:K.currentUser?.role||null};
   }
   async function sendReport(report){try{report.cacheNames='caches'in window?await caches.keys():[];}catch(_){report.cacheNames=[];}if(!K.supabaseConnection?.sendClientReport)throw new Error('Supabase-Fehlerbericht ist noch nicht eingerichtet.');return K.supabaseConnection.sendClientReport(report);}
   async function flushQueuedReports(){const q=safeStoreGet(REPORT_QUEUE_KEY,[]);if(!q.length||!navigator.onLine||!K.supabaseConnection?.hasAccessToken?.())return {sent:0};const left=[];let sent=0;for(const r of q){try{await sendReport(r);sent++;}catch(_){left.push(r);}}safeStoreSet(REPORT_QUEUE_KEY,left);return {sent};}

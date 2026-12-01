@@ -2,10 +2,11 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 332,
+  "build": 333,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b332",
+  "cacheName": "kc-dp-release-0.20.0-b333",
   "releaseNotes": [
+    "Build 333 RC: Update-Download robuster (KC-DP-UPDATE-DOWNLOAD-RETRY): jede Update-Datei wird bei kurzer Verbindungsunterbrechung bis zu viermal geladen, bereits geprüfte Dateien werden beim nächsten Versuch übernommen, und ein Abbruch nennt Datei und Position statt „Failed to fetch“. Prüfsummen und Aktivierung unverändert; keine Planungsdaten geändert.",
     "Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.",
     "Build 326 RC: Kontoauszug für die Club App (KICC-F-113): DP2 veröffentlicht im Auto-Sync die gezählten Ist-Zeilen je Person (gleiche Rechnung wie der Kontoauszug), nur bei Änderung. Die Club App zeigt sie in „Mein Stundenkonto“ als bestätigt.",
     "Build 325 RC: Zeit aus der Erstattung (KICC-F-112): Mitglieder reichen in der Club-App mit Fahrtkosten oder Einkauf auch ihre Zeit ein. Sie ist ohne Freigabe bestätigt; DP2 bucht sie im Auto-Sync automatisch als Ist ins Stundenkonto und nimmt sie zurück, wenn der Kassenwart den Antrag ablehnt. Planer: Reiter „Automatisch (Erstattung)“, Rücknahme nur mit Grund. Neu: Sondereinsatz „Ständig (jeder Tag)“, z. B. Besorgungen & Fahrten.",
@@ -163,8 +164,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-11-30T07:53:57.322Z",
-  "totalRuntimeBytes": 37377750,
+  "generatedAt": "2026-12-01T07:47:46.740Z",
+  "totalRuntimeBytes": 37381076,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -345,7 +346,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36078,
-      "sha256": "c59d81c515635674a3f85a2b891b7789fcb06b71754f760c90206348f1afd1a6",
+      "sha256": "7e5b50f165548a2139372e2872f33eeee04b3dbdb77cc5926e6e7dab703e9bb7",
       "runtime": true,
       "forceRefresh": true
     },
@@ -1086,8 +1087,8 @@
     {
       "path": "src/core/update-manager.js",
       "installPath": "src/core/update-manager.js",
-      "bytes": 19450,
-      "sha256": "c6c797f8bf3bfe125095bec6260513db0c8a7fb21d847026887d0a2702b3f9ca",
+      "bytes": 22615,
+      "sha256": "903ed91bb5909924342da465b7de821fd529f908b5b8bb952bb87d63f2f6228e",
       "runtime": true
     },
     {
@@ -2220,8 +2221,8 @@
     {
       "path": "src/ui/update-ui.js",
       "installPath": "src/ui/update-ui.js",
-      "bytes": 19842,
-      "sha256": "8e846e261aba88a67a148a2749eb71a6b69a954f0dd0bceaf05a9350b9c5f0e1",
+      "bytes": 20003,
+      "sha256": "47843a096bf177c71a6eabbe6bea8195d3a2171143ba631d6f39ffa820dafec7",
       "runtime": true
     },
     {

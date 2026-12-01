@@ -1,3 +1,9 @@
+## Build 333 RC – Update-Download übersteht kurze Funklöcher
+
+Feature-ID KC-DP-UPDATE-DOWNLOAD-RETRY. Anlass: Auf dem Handy brach ein Update mit der nackten Meldung „Failed to fetch“ ab, weil eine einzelne der rund 330 Update-Dateien wegen einer kurzen Verbindungsunterbrechung nicht geladen wurde. Jetzt wird jede Datei bei Netzwerkfehlern oder vorübergehenden Serverfehlern (408, 425, 429, 5xx) bis zu viermal geladen (Wartezeit 1, 3, 6 Sekunden; ist das Gerät offline, wird bis zu 20 Sekunden auf die Verbindung gewartet). Bereits heruntergeladene und per SHA-256 geprüfte Dateien werden bei einem erneuten Update-Versuch übernommen statt neu geladen. Scheitert eine Datei endgültig, nennt die Meldung Datei und Position („Datei 212 von 328“); der technische Bericht enthält zusätzlich die ursprüngliche Browsermeldung. Die Oberfläche zeigt neue Versuche an. Prüfsummen, Größenprüfung und atomare Aktivierung bleiben unverändert; keine Planungsdaten geändert. Hinweis: Diese Verbesserung wirkt ab dem Update nach Build 333, weil das Update auf 333 noch mit dem bisherigen Ablauf geladen wird.
+
+Definition of Done: Browser-Test `tools/test-update-download-retry.mjs` (dauerhafter Abbruch mit klarer Meldung, Fortsetzen ohne erneutes Laden geprüfter Dateien, mehrfache kurze Abbrüche überstanden, neue Version aktiv) sowie unveränderte Tests `test-local-update.mjs` und `test-update-repair.mjs` grün.
+
 ## Build 332 RC – Schlüsselanzeige zuverlässig veröffentlichen
 
 GitHub Pages wird erst in einem getrennten, vom erfolgreichen Verpacken abhängigen Job aktiviert. Das verhindert die unmittelbar nach dem Upload fehlgeschlagene Artefakterkennung des Veröffentlichungsschritts. Augen-Schalter und kurze Zeichenanzeige aus Build 330 enthalten. Keine Planungsdaten geändert. Die Tagesübergabe gibt außerdem das freigegebene PC-Manager-Programm aus derselben Quelle wie die Bildschirmanzeige weiter; Bedarf und Dienste bleiben unverändert.
