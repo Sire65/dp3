@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 332,
+  "build": 333,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b332",
+  "cacheName": "kc-dp-release-0.20.0-b333",
   "releaseNotes": [
     "Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.",
     "Build 326 RC: Kontoauszug für die Club App (KICC-F-113): DP2 veröffentlicht im Auto-Sync die gezählten Ist-Zeilen je Person (gleiche Rechnung wie der Kontoauszug), nur bei Änderung. Die Club App zeigt sie in „Mein Stundenkonto“ als bestätigt.",
@@ -163,8 +163,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-11-30T07:53:57.322Z",
-  "totalRuntimeBytes": 37377750,
+  "generatedAt": "2026-12-02T18:55:55.829Z",
+  "totalRuntimeBytes": 37378098,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -345,7 +345,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36078,
-      "sha256": "c59d81c515635674a3f85a2b891b7789fcb06b71754f760c90206348f1afd1a6",
+      "sha256": "a1981e8e675b670e87cdc3a0a436251dc991249c90ddcfc635bf5b6eb467364d",
       "runtime": true,
       "forceRefresh": true
     },
@@ -981,8 +981,8 @@
     {
       "path": "src/core/planning.js",
       "installPath": "src/core/planning.js",
-      "bytes": 15123,
-      "sha256": "02273a5d845b5facdec1ad5059fb57ca64c56ebf8d9d4d2397ae49fb295a8969",
+      "bytes": 15471,
+      "sha256": "651505062af66b69ebc763165717fb88ac71762ed14fe40c9de378a122e5704e",
       "runtime": true
     },
     {

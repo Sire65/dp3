@@ -1,3 +1,7 @@
+## Build 333 RC – Aushilfen: Wunschplan als Verfügbarkeitsquelle
+
+Ein vollständig abdeckender Verfügbar- oder Bevorzugt-Wunsch gilt für Aushilfen zusätzlich zur persönlichen Zeitmatrix. Sperrtage und überlappende Sperrzeiten haben Vorrang. Teilweise abdeckende Wünsche, gelöschte Angaben und „nur wenn nötig“ reichen allein nicht. Keine automatische Dienst- oder Bereitschaftsübernahme; keine Datenänderungen.
+
 ## Build 332 RC – Schlüsselanzeige zuverlässig veröffentlichen
 
 GitHub Pages wird erst in einem getrennten, vom erfolgreichen Verpacken abhängigen Job aktiviert. Das verhindert die unmittelbar nach dem Upload fehlgeschlagene Artefakterkennung des Veröffentlichungsschritts. Augen-Schalter und kurze Zeichenanzeige aus Build 330 enthalten. Keine Planungsdaten geändert. Die Tagesübergabe gibt außerdem das freigegebene PC-Manager-Programm aus derselben Quelle wie die Bildschirmanzeige weiter; Bedarf und Dienste bleiben unverändert.
