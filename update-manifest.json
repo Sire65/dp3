@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 333,
+  "build": 334,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b333",
+  "cacheName": "kc-dp-release-0.20.0-b334",
   "releaseNotes": [
     "Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.",
     "Build 326 RC: Kontoauszug für die Club App (KICC-F-113): DP2 veröffentlicht im Auto-Sync die gezählten Ist-Zeilen je Person (gleiche Rechnung wie der Kontoauszug), nur bei Änderung. Die Club App zeigt sie in „Mein Stundenkonto“ als bestätigt.",
@@ -163,8 +163,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-02T19:02:14.015Z",
-  "totalRuntimeBytes": 37378098,
+  "generatedAt": "2026-12-02T19:13:14.962Z",
+  "totalRuntimeBytes": 37378495,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -345,7 +345,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36078,
-      "sha256": "a1981e8e675b670e87cdc3a0a436251dc991249c90ddcfc635bf5b6eb467364d",
+      "sha256": "80b4e00175d1f3a3db5c6fbe685401338fe73b0ae3909ed20eaee60e07ae3b25",
       "runtime": true,
       "forceRefresh": true
     },
@@ -1198,8 +1198,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 269714,
-      "sha256": "9e65a57bd1ae66b7db322e1cbed169a119a31344bcd0b0517b6da743d125deb1",
+      "bytes": 270034,
+      "sha256": "f5da3dd38e4fc4c2b1aa72ff197093ac693106934d9a630db29b4de4342e8bb2",
       "runtime": true
     },
     {
@@ -1345,8 +1345,8 @@
     {
       "path": "src/ui/device-ux.js",
       "installPath": "src/ui/device-ux.js",
-      "bytes": 3884,
-      "sha256": "f06c0373850b12e509e92a4e63d4de2aca4f38b7c422269051b0117d5d92098c",
+      "bytes": 3961,
+      "sha256": "668e6930a74a29475b029c7f74bb7c4d6420969a50ddedb381dbb892d7793327",
       "runtime": true
     },
     {
