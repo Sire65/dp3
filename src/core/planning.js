@@ -28,7 +28,10 @@
 
   K.helperAvailable=function(person,date,start,end){
     if(!person||person.personType!=='helper')return true;
-    return (person.availability||[]).some(a=>a.date===date&&a.start<=start&&a.end>=end);
+    const blocked=K.wishesFor(date).some(w=>w.personId===person.personId&&w.wishType==='unavailable'&&(w.scope==='day'||Math.max(w.start,start)<Math.min(w.end,end)));
+    if(blocked)return false;
+    const coverage=K.wishCoverage(person.personId,date,start,end);
+    return (person.availability||[]).some(a=>a.date===date&&a.start<=start&&a.end>=end)||coverage.available||coverage.preferred;
   };
 
   K.wishCoverage=function(personId,date,start,end){
@@ -47,7 +50,7 @@
     if(K.wishContract)issues.push(...K.wishContract.validate(candidate));else if(!['available','preferred','if_needed','unavailable'].includes(candidate.wishType))issues.push({level:'error',text:'Unbekannter Wunschstatus.'});
     const overlap=K.wishes.filter(w=>w.id!==candidate.id&&w.personId===candidate.personId&&w.date===candidate.date&&w.status!=='deleted'&&Math.max(w.start,candidate.start)<Math.min(w.end,candidate.end));
     if(overlap.length)issues.push({level:'warn',text:'Überlappt einen weiteren Wunsch dieser Person.'});
-    if(person&&!K.helperAvailable(person,candidate.date,candidate.start,candidate.end))issues.push({level:'warn',text:'Aushilfe ist laut Zeitmatrix nicht vollständig verfügbar.'});
+    if(person&&!K.helperAvailable(person,candidate.date,candidate.start,candidate.end))issues.push({level:'warn',text:'Aushilfe ist nach Wunschplan und Zeitmatrix nicht vollständig verfügbar.'});
     if(day&&(candidate.start<day.start-2||candidate.end>day.end+1))issues.push({level:'warn',text:'Wunsch liegt teilweise außerhalb des geplanten Tagesfensters.'});
     return issues;
   };
@@ -94,7 +97,7 @@
     if(candidate.end<=candidate.start)issues.push({level:'error',text:'Ende muss nach Beginn liegen.'});
     const overlaps=K.shifts.filter(s=>s.id!==candidate.id&&s.personId===candidate.personId&&s.date===candidate.date&&s.layer==='planned'&&plannedActive(s)&&Math.max(s.start,candidate.start)<Math.min(s.end,candidate.end));
     if(overlaps.length)issues.push({level:'error',text:'Überschneidung mit bestehendem Dienst.'});
-    if(person&&!K.helperAvailable(person,candidate.date,candidate.start,candidate.end))issues.push({level:'warn',text:'Aushilfe ist laut Zeitmatrix in diesem Zeitraum nicht vollständig verfügbar.'});
+    if(person&&!K.helperAvailable(person,candidate.date,candidate.start,candidate.end))issues.push({level:'warn',text:'Aushilfe ist nach Wunschplan und Zeitmatrix in diesem Zeitraum nicht vollständig verfügbar.'});
     const wc=K.wishCoverage(candidate.personId,candidate.date,candidate.start,candidate.end);
     if(wc.unavailable)issues.push({level:'warn',text:'Dienst verletzt einen bestätigten „Nicht verfügbar“-Wunsch.'});
     else if(wc.ifNeeded)issues.push({level:'warn',text:'Mitarbeiter hat „nur wenn nötig“ angegeben.'});
@@ -113,7 +116,7 @@
     if(overlaps.length)issues.push({level:'error',text:'Überschneidung mit weiterer Bereitschaft.'});
     const duty=K.shifts.filter(s=>s.personId===candidate.personId&&s.date===candidate.date&&s.layer==='planned'&&plannedActive(s)&&Math.max(s.start,candidate.start)<Math.min(s.end,candidate.end));
     if(duty.length)issues.push({level:'warn',text:'Person hat im Bereitschaftszeitraum bereits einen geplanten Dienst.'});
-    if(p&&!K.helperAvailable(p,candidate.date,candidate.start,candidate.end))issues.push({level:'warn',text:'Aushilfe ist laut Zeitmatrix nicht vollständig verfügbar.'});
+    if(p&&!K.helperAvailable(p,candidate.date,candidate.start,candidate.end))issues.push({level:'warn',text:'Aushilfe ist nach Wunschplan und Zeitmatrix nicht vollständig verfügbar.'});
     if(!candidate.phone||candidate.phone==='nicht hinterlegt')issues.push({level:'warn',text:'Für die Bereitschaft ist keine Handynummer hinterlegt.'});
     return issues;
   };

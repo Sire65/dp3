@@ -1,3 +1,9 @@
-# Geprüfte Fehlalarme (kein Geheimnis). Je Eintrag ein Fingerabdruck aus dem Gitleaks-Bericht.
-# KEY='kc_dp2_person_hours_v1' ist der Name des localStorage-Eintrags für den Klappzustand der Personenstunden (Build 288).
+# Verified false positives only, scoped to exact historical commits and lines.
+# UI storage identifiers, their explanatory comment, and a public Supabase publishable client identifier.
+# No server credentials or authentication secrets are excluded.
 face442820fac143d20fb5aa4e7b723ab2270f4a:src/ui/person-hours-block.js:generic-api-key:1
+52ab1af41c69256fd3688bd21e993d5471e31832:.gitleaksignore:generic-api-key:2
+10f940390b2175058e245dea5afb960448f15f83:src/ui/person-hours-block.js:generic-api-key:1
+10f940390b2175058e245dea5afb960448f15f83:src/ui/person-sort.js:generic-api-key:3
+918bf967abd81552d4d68e92ec74d03dd84b3a10:src/core/integrations.js:generic-api-key:5
+918bf967abd81552d4d68e92ec74d03dd84b3a10:src/core/pilot-onboarding.js:generic-api-key:3
