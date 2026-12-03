@@ -1,3 +1,7 @@
+## Build 334 RC – Dienst auf dem Handy per Langdruck löschen
+
+Nur das nächstgelegene berührte Element öffnet sein Langdruck-Menü; übergeordnete Zeitfelder überschreiben das Dienstmenü nicht mehr. Kontextmenüs bleiben innerhalb des Bildschirms, sind bei Bedarf scrollbar und haben auf Touchgeräten ausreichend große Schaltflächen. Löschen weiter nur mit Bearbeitungsrecht und Bestätigung; bestehender Speicher- und Rückgängig-Weg unverändert.
+
 ## Build 333 RC – Aushilfen: Wunschplan als Verfügbarkeitsquelle
 
 Ein vollständig abdeckender Verfügbar- oder Bevorzugt-Wunsch gilt für Aushilfen zusätzlich zur persönlichen Zeitmatrix. Sperrtage und überlappende Sperrzeiten haben Vorrang. Teilweise abdeckende Wünsche, gelöschte Angaben und „nur wenn nötig“ reichen allein nicht. Keine automatische Dienst- oder Bereitschaftsübernahme; keine Datenänderungen. Zusätzlich: verwundbare ws-Testabhängigkeiten auf Patchstände aktualisiert; exakt geprüfte historische Fehlalarme der vollständigen Schlüsselprüfung dokumentiert.
