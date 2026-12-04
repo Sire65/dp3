@@ -1,3 +1,10 @@
+## Build 339 RC – Teil-Übernahme aus der Tauschbörse (KC-DP-CLUB-TAUSCH-TEIL)
+
+Club App 4.7.0 (Hansi 04.12.2026: „Christina kann nur einen Teil übernehmen“, KC-Clubapp `docs/KONZEPT_DIENST_TAUSCH_TEIL.md`). Angebote mit `teil=true` decken nur ein Stück des Dienstes ab.
+- Bestätigt → DP2 teilt den Dienst: das übernehmende Mitglied bekommt einen neuen Dienst `<Dienst>-T<Tausch>` (gleiche Kennung wie „Mein Dienst“ in der Club App), der Abgeber behält die Reststücke; liegt das Stück in der Mitte, entsteht ein zweiter Dienst `…R`. Die übrige Pause liegt beim längsten Stück.
+- Rest-Angebote finden den Dienst auch in schon geteilten Stücken; gleiche Zeiten → wie eine ganze Übergabe (Person wechselt). Steht das Stück bei einer dritten Person: Konflikt, nichts ändern. Genau einmal je Angebot.
+- Tauschbörse zeigt „✂️ Teil“; Test `tools/test-club-dienst-tausch.mjs` Teil 9b.
+
 ## Build 338 – Zeitraster der Tagesplanung
 
 - Tagesraster und Besetzungsanzeige reichen bis zum Ende vorhandener Dienste. Zusätzliche Stunden außerhalb der Regelzeit ändern den Bedarf nicht.

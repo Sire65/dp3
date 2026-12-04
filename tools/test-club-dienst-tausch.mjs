@@ -95,6 +95,31 @@ assert.equal(T.merge([T.fromRemote({id:'x',status:'offen'})]),0);
   assert.equal(T.canDecide(T.byId('00000000-0000-4000-9335-000000000008')),false);await assert.rejects(T.decide('00000000-0000-4000-9335-000000000008','bestaetigen'),/Planerrecht/);
   K.auth.has=has2;assert.equal(entsch.length,2,'ohne Recht kein Aufruf');
 }
+// 9b. Teil-Übernahme (KC-DP-CLUB-TAUSCH-TEIL, Club App 4.7.0): Dienst wird geteilt, Pause beim längsten Stück, genau einmal, Rest später ebenso
+{
+  K.shifts.push({id:'CT-W',personId:anna,date:day,start:13,end:18,zone:'back',area:'Hinten',layer:'planned',breakMinutes:30,status:'published',version:2});
+  const t1=T.fromRemote(row('abcdef12-0000-4000-9335-000000000010','CT-W',anna,carla,'bestaetigt',15,18,{teil:true,pause_min:30}));
+  assert.equal(t1.teil,true);T.merge([t1]);const r1=T.byId(t1.id);
+  const q0=queue.length;assert.equal(T.applyOne(r1),'umgeschrieben');
+  const w=K.shifts.find(s=>s.id==='CT-W'),c=K.shifts.find(s=>s.id==='CT-W-Tabcdef12');
+  assert.deepEqual([w.personId,w.start,w.end,w.breakMinutes,w.version],[anna,13,15,0,3],'Abgeber behält 13–15 (Pause beim längeren Stück)');
+  assert.deepEqual([c.personId,c.start,c.end,c.breakMinutes,c.area],[carla,15,18,30,'Hinten'],'Übernehmer bekommt 15–18 mit Kennung wie die Club App');
+  assert.deepEqual(queue.slice(q0).map(x=>x.operation),['update','create']);
+  assert.equal(T.applyOne(r1),'schon');assert.equal(T.stateOf(r1).code,'uebernommen');
+  // Rest 13–15 (neues Angebot, wieder teil=true) geht ganz an Bernd: Stück wechselt die Person, nichts Neues
+  const t2=T.fromRemote(row('99887766-0000-4000-9335-000000000011','CT-W',anna,bernd,'bestaetigt',13,15,{teil:true,teil_von:t1.id}));T.merge([t2]);
+  assert.equal(T.applyOne(T.byId(t2.id)),'umgeschrieben');
+  assert.deepEqual([w.personId,w.start,w.end],[bernd,13,15]);assert.equal(K.shifts.filter(s=>String(s.id).startsWith('CT-W')).length,2,'kein Doppel');
+  // Teil in der Mitte → Abgeber behält zwei Stücke
+  K.shifts.push({id:'CT-M',personId:anna,date:day,start:13,end:18,zone:'back',area:'Hinten',layer:'planned',breakMinutes:30,status:'published',version:1});
+  const t3=T.fromRemote(row('11223344-0000-4000-9335-000000000012','CT-M',anna,carla,'bestaetigt',14,16,{teil:true,pause_min:0}));T.merge([t3]);
+  assert.equal(T.applyOne(T.byId(t3.id)),'umgeschrieben');
+  const m=K.shifts.filter(s=>String(s.id).startsWith('CT-M')).map(s=>[s.id,s.personId,s.start,s.end,s.breakMinutes]);
+  assert.deepEqual(m,[['CT-M',anna,13,14,0],['CT-M-T11223344',carla,14,16,0],['CT-M-T11223344R',anna,16,18,30]]);
+  // Stück steht schon bei einer dritten Person → Konflikt, nichts ändern
+  const t4=T.fromRemote(row('55667788-0000-4000-9335-000000000013','CT-M',carla,bernd,'bestaetigt',16,18,{teil:true}));T.merge([t4]);
+  assert.equal(T.applyOne(T.byId(t4.id)),'konflikt');
+}
 // 10. Verdrahtung
 const read=f=>readFile(path.join(root,f),'utf8');
 const [idx,sync,prov,menu,app]=await Promise.all(['index.html','src/core/auto-sync.js','src/adapters/supabase-provider.js','src/ui/register-actions.js','src/ui/app.js'].map(read));

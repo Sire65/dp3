@@ -17,7 +17,7 @@
 
   function rowHtml(r){
     const st=core().stateOf(r);
-    return `<li class="hr-person" data-ct="${esc(r.id)}"><div><b>${esc(fmtDate(r.date))} · ${esc(st.zeit)} Uhr${r.bereich?' · '+esc(r.bereich):''}</b>`+
+    return `<li class="hr-person" data-ct="${esc(r.id)}"><div><b>${esc(fmtDate(r.date))} · ${esc(st.zeit)} Uhr${r.teil?' · ✂️ Teil':''}${r.bereich?' · '+esc(r.bereich):''}</b>`+
       `<small>${esc(name(r.vonPerson))}${r.anPerson?' → '+esc(name(r.anPerson)):''}</small>`+
       `${r.nachricht?`<small>„${esc(r.nachricht)}“</small>`:''}${r.grund?`<small>Grund: ${esc(r.grund)}</small>`:''}`+
       `${(r.hinweise||[]).map(h=>`<small class="hr-warn hr-warn">⚠ ${esc(h)}</small>`).join('')}</div>`+
@@ -46,7 +46,7 @@
     if(busy)return;const r=core().byId(id);if(!r)return;
     const wer=`${name(r.vonPerson)}${r.anPerson?' → '+name(r.anPerson):''}`;
     let grund='';
-    if(aktion==='bestaetigen'){if(typeof confirm==='function'&&!confirm(`Tausch bestätigen?\n${wer}\n${fmtDate(r.date)} · ${core().stateOf(r).zeit} Uhr\n\nDer Dienst wird im Sollplan umgeschrieben, alle bekommen einen Hinweis.`))return;}
+    if(aktion==='bestaetigen'){if(typeof confirm==='function'&&!confirm(`Tausch bestätigen?\n${wer}\n${fmtDate(r.date)} · ${core().stateOf(r).zeit} Uhr\n\n${r.teil?'Nur dieses Stück geht über – der Dienst wird im Sollplan geteilt.':'Der Dienst wird im Sollplan umgeschrieben'}, alle bekommen einen Hinweis.`))return;}
     else{const g=typeof prompt==='function'?prompt(`Tausch ablehnen?\n${wer}\n\nGrund (optional, sehen die beiden):`,''):'';if(g===null)return;grund=g;}
     busy=true;status(aktion==='bestaetigen'?'Wird bestätigt …':'Wird abgelehnt …');
     try{const res=await core().decide(id,aktion,{grund});status(res.status==='bestaetigt'?`✅ Bestätigt${res.applied==='umgeschrieben'?' – im Sollplan umgeschrieben':''}. Die Club App meldet es allen.`:'✖ Abgelehnt. Die beiden bekommen eine Mitteilung.');}

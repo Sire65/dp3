@@ -13,10 +13,14 @@
 // - Prüfhinweise (Einsatzregeln, Überschneidungen) verhindern das Umschreiben nicht – der Planer hat in der Club App bestätigt; sie werden angezeigt.
 // - kc_club_dienst_tausch nur lesen – einzige Ausnahme: der Planer bestätigt/lehnt ab (decide → kc_dp_dienst_tausch_entscheiden; gleiche Regeln wie
 //   die Club App, die Datenbank prüft; der Club-Server schickt danach dieselben Mitteilungen). KC-DP-CLUB-TAUSCH-ENTSCHEIDEN.
+// Build 339 · Teil-Übernahme (KC-DP-CLUB-TAUSCH-TEIL, Club App 4.7.0, KC-Clubapp docs/KONZEPT_DIENST_TAUSCH_TEIL.md): Ein Angebot mit teil=true deckt nur
+// ein Stück des Dienstes ab. Bestätigt → der Dienst des Abgebers wird geteilt: Übernehmer bekommt einen neuen Dienst „<Dienst>-T<Tausch 8>“ (Pause
+// pause_min), der Abgeber behält die Reststücke (Rest in der Mitte: zweiter Dienst „…R“), seine übrige Pause liegt beim längsten Stück – dieselbe
+// Rechnung wie „Mein Dienst“ in der Club App. Teil-Angebote finden den Dienst auch in schon geteilten Stücken (Kennung <Dienst> oder <Dienst>-T…).
 (function(){
   'use strict';
   const K=window.KCDP=window.KCDP||{};
-  const VERSION='0.2.0';
+  const VERSION='0.3.0';
   const POLL_MS=5*60000;
   const SICHTBAR=['offen','uebernommen','bestaetigt'];
   K.clubTausch=Array.isArray(K.clubTausch)?K.clubTausch:[];
@@ -34,7 +38,7 @@
   function fromRemote(r){
     const date=isoDate(r.work_date);
     return {id:String(r.id),eventId:r.event_id||null,dienstRef:r.dienst_ref!=null?String(r.dienst_ref):null,vonPerson:r.von_person||null,anPerson:r.an_person||null,
-      status:String(r.status||''),date,start:hoursOn(r.start_zeit,date),end:hoursOn(r.ende_zeit,date),pauseMin:Number(r.pause_min||0)||0,bereich:r.bereich||'',zone:r.zone||null,
+      status:String(r.status||''),teil:r.teil===true,teilVon:r.teil_von||null,date,start:hoursOn(r.start_zeit,date),end:hoursOn(r.ende_zeit,date),pauseMin:Number(r.pause_min||0)||0,bereich:r.bereich||'',zone:r.zone||null,
       nachricht:r.nachricht||'',grund:r.grund||'',anAm:r.an_am||null,entschiedenAm:r.entschieden_am||null,erstelltAm:r.erstellt_am||null,geaendertAm:r.geaendert_am||null};
   }
   // Neue Lage übernehmen; lokale Merker (uebernommenAm, Ergebnis) bleiben erhalten.
@@ -51,7 +55,15 @@
     return changed;
   }
   const byId=id=>K.clubTausch.find(r=>r.id===id)||null;
-  const shiftFor=r=>(K.shifts||[]).find(s=>s.layer==='planned'&&!inactive(s)&&String(s.id)===String(r.dienstRef))||null;
+  const EPS=1/120;
+  const gehoert=(id,ref)=>String(id)===String(ref)||String(id).startsWith(String(ref)+'-T');
+  const teilId=r=>`${r.dienstRef}-T${String(r.id).slice(0,8)}`;
+  const planned=()=>(K.shifts||[]).filter(s=>s.layer==='planned'&&!inactive(s));
+  // Teil: Dienst des Übernehmers (schon geteilt) bzw. Stück des Abgebers, das den Teil ganz enthält.
+  const teilTaker=r=>planned().find(s=>gehoert(s.id,r.dienstRef)&&s.personId===r.anPerson&&Math.abs(s.start-r.start)<EPS&&Math.abs(s.end-r.end)<EPS)||null;
+  const teilGiver=r=>planned().find(s=>gehoert(s.id,r.dienstRef)&&s.personId===r.vonPerson&&s.start<=r.start+EPS&&s.end>=r.end-EPS)||null;
+  const shiftFor=r=>r?.teil?(teilTaker(r)||teilGiver(r)||planned().find(s=>gehoert(s.id,r.dienstRef)&&s.start<=r.start+EPS&&s.end>=r.end-EPS)||null)
+    :(K.shifts||[]).find(s=>s.layer==='planned'&&!inactive(s)&&String(s.id)===String(r.dienstRef))||null;
   const name=id=>K.person?.(id)?.name||id||'–';
   const canApply=()=>K.auth?.has?K.auth.has('roster.swap.resolve'):true;
 
@@ -69,9 +81,37 @@
   }
 
   // Bestätigte Übergaben in den Sollplan umschreiben (genau einmal je Angebot).
+  // Teil-Übernahme: Dienst teilen (siehe Kopf). Gleiche Zeiten wie das Stück → wie eine ganze Übergabe (Person wechseln).
+  function applyTeil(r){
+    if(teilTaker(r)){r.uebernommenAm=new Date().toISOString();r.ergebnis='schon_im_plan';return 'schon';}
+    const s=teilGiver(r);
+    if(!s)return shiftFor(r)?(r.ergebnis='konflikt','konflikt'):'dienst_fehlt';
+    if(!(K.people||[]).some(p=>p.personId===r.anPerson)){r.ergebnis='person_unbekannt';return 'person_unbekannt';}
+    const now=new Date().toISOString(),before=clone(s),baseVersion=Number(s.version||0);
+    const id=teilId(r),taker={...clone(s),id,personId:r.anPerson,start:r.start,end:r.end,breakMinutes:Math.max(0,Number(r.pauseMin||0)),version:1,createdAt:now,updatedAt:now,clubTauschId:r.id};
+    const issues=(K.validateShift?.(taker)||[]);
+    const stuecke=[[s.start,r.start],[r.end,s.end]].filter(([a,b])=>b-a>EPS);
+    if(!stuecke.length){
+      s.personId=r.anPerson;s.version=baseVersion+1;s.updatedAt=now;s.clubTauschId=r.id;
+      K.sync?.enqueue?.({entity:'shift',operation:'update',payload:clone(s),baseVersion});
+    }else{
+      const pauseRest=Math.max(0,Number(s.breakMinutes||0)-Math.max(0,Number(r.pauseMin||0)));
+      let lang=0;stuecke.forEach((x,i)=>{if(x[1]-x[0]>stuecke[lang][1]-stuecke[lang][0]+EPS)lang=i;});
+      const [a0,b0]=stuecke[0];
+      s.start=a0;s.end=b0;s.breakMinutes=lang===0?pauseRest:0;s.version=baseVersion+1;s.updatedAt=now;s.clubTauschId=r.id;
+      K.sync?.enqueue?.({entity:'shift',operation:'update',payload:clone(s),baseVersion});
+      K.shifts.push(taker);K.sync?.enqueue?.({entity:'shift',operation:'create',payload:clone(taker),baseVersion:null});
+      if(stuecke[1]){const rest={...clone(before),id:id+'R',start:stuecke[1][0],end:stuecke[1][1],breakMinutes:lang===1?pauseRest:0,version:1,createdAt:now,updatedAt:now,clubTauschId:r.id};
+        K.shifts.push(rest);K.sync?.enqueue?.({entity:'shift',operation:'create',payload:clone(rest),baseVersion:null});}
+    }
+    r.uebernommenAm=now;r.ergebnis=issues.some(i=>i.level==='error')?'mit_hinweis':'uebernommen';r.hinweise=issues.map(i=>i.text).slice(0,5);
+    K.recordAudit?.('swap.club.apply',{entity:'shift',entityId:s.id,before,after:clone(s),reason:`Tauschbörse Club App bestätigt (Teil ${fmt(r.start)}–${fmt(r.end)}): ${name(r.vonPerson)} → ${name(r.anPerson)}${r.nachricht?' · '+r.nachricht:''}`,meta:{clubTauschId:r.id,teil:true,neu:id,issues:r.hinweise}});
+    return 'umgeschrieben';
+  }
   function applyOne(r){
     if(r.status!=='bestaetigt'||!r.anPerson)return 'keine';
     if(r.uebernommenAm)return 'schon';
+    if(r.teil)return applyTeil(r);
     const s=shiftFor(r);
     if(!s)return 'dienst_fehlt';
     if(s.personId===r.anPerson){r.uebernommenAm=new Date().toISOString();r.ergebnis='schon_im_plan';return 'schon';}
@@ -144,11 +184,11 @@
   function counts(){return {wartet:K.clubTausch.filter(r=>r.status==='uebernommen').length,gesucht:K.clubTausch.filter(r=>r.status==='offen').length,bestaetigt:K.clubTausch.filter(r=>r.status==='bestaetigt').length,
     konflikt:K.clubTausch.filter(r=>r.status==='bestaetigt'&&['konflikt','dienst_fehlt'].includes(stateOf(r).code)).length,alle:K.clubTausch.length};}
   // Offenes Angebot zu einem Sollplan-Dienst (für Hinweise im Plan).
-  function forShift(s){return K.clubTausch.find(r=>String(r.dienstRef)===String(s?.id)&&['offen','uebernommen'].includes(r.status))||null;}
+  function forShift(s){return K.clubTausch.find(r=>(r.teil?gehoert(s?.id,r.dienstRef)&&s?.personId===r.vonPerson&&s.start<=r.start+EPS&&s.end>=r.end-EPS:String(r.dienstRef)===String(s?.id))&&['offen','uebernommen'].includes(r.status))||null;}
   function restore(saved){if(Array.isArray(saved))K.clubTausch=saved.filter(r=>r&&r.id&&r.dienstRef);notify();return K.clubTausch.length;}
   function snapshot(){return clone(K.clubTausch);}
   const listeners=new Set();
   function notify(){listeners.forEach(fn=>{try{fn()}catch(_){}});}
 
-  K.clubDienstTausch={VERSION,fromRemote,merge,pull,poll,apply,applyOne,shiftFor,stateOf,decide,canDecide,list,counts,forShift,restore,snapshot,byId,onChange:fn=>{listeners.add(fn);return ()=>listeners.delete(fn);}};
+  K.clubDienstTausch={VERSION,teilId,fromRemote,merge,pull,poll,apply,applyOne,shiftFor,stateOf,decide,canDecide,list,counts,forShift,restore,snapshot,byId,onChange:fn=>{listeners.add(fn);return ()=>listeners.delete(fn);}};
 })();

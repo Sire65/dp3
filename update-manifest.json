@@ -2,10 +2,11 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 338,
+  "build": 339,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b338",
+  "cacheName": "kc-dp-release-0.20.0-b339",
   "releaseNotes": [
+    "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
     "Build 336 RC: Tausch der Club App direkt in DP2 bestätigen oder ablehnen (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN): ✅ Bestätigen / ✖ Ablehnen im Dialog „🔁 Tauschbörse der Club App“; bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen. Neue Buildnummer, weil Build 335 und dieser Stand gleichzeitig veröffentlicht wurden.",
     "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App. Neu: Bestätigen und Ablehnen direkt im Dialog (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN, kc_dp_dienst_tausch_entscheiden) – bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen.",
     "Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.",
@@ -165,8 +166,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-04T07:36:59.717Z",
-  "totalRuntimeBytes": 37400618,
+  "generatedAt": "2026-12-04T16:05:56.964Z",
+  "totalRuntimeBytes": 37404820,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -347,7 +348,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36227,
-      "sha256": "d5aff657400233b11264c0ba0e039e0956fad20787604a603ff99a089f01384a",
+      "sha256": "c54f20f2b81bf4709bfe852cba85d280fa4b38009756a619d37ce3255b63b48c",
       "runtime": true,
       "forceRefresh": true
     },
@@ -668,8 +669,8 @@
     {
       "path": "src/core/club-dienst-tausch.js",
       "installPath": "src/core/club-dienst-tausch.js",
-      "bytes": 12024,
-      "sha256": "95f7642031bda5280bdc4dd0ea82e0aea16dc0501b56d22d0e3bda4b3b59841c",
+      "bytes": 16112,
+      "sha256": "92c264b7935c4cc7d9ec9f8c5a5d88772334235e83166d277bdfb0b507244650",
       "runtime": true
     },
     {
@@ -1263,8 +1264,8 @@
     {
       "path": "src/ui/club-dienst-tausch-ui.js",
       "installPath": "src/ui/club-dienst-tausch-ui.js",
-      "bytes": 6601,
-      "sha256": "73e10199fd4eecf9b70791a5f4ffedfb8b1cc940ff5fffac5560d769b09d959e",
+      "bytes": 6715,
+      "sha256": "4ba434b137aa103f514620e0ce020b561306723fb13296129038ffc95d73bac4",
       "runtime": true
     },
     {
