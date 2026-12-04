@@ -2,10 +2,11 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 335,
+  "build": 336,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b335",
+  "cacheName": "kc-dp-release-0.20.0-b336",
   "releaseNotes": [
+    "Build 336 RC: Tausch der Club App direkt in DP2 bestätigen oder ablehnen (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN): ✅ Bestätigen / ✖ Ablehnen im Dialog „🔁 Tauschbörse der Club App“; bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen. Neue Buildnummer, weil Build 335 und dieser Stand gleichzeitig veröffentlicht wurden.",
     "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App. Neu: Bestätigen und Ablehnen direkt im Dialog (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN, kc_dp_dienst_tausch_entscheiden) – bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen.",
     "Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.",
     "Build 326 RC: Kontoauszug für die Club App (KICC-F-113): DP2 veröffentlicht im Auto-Sync die gezählten Ist-Zeilen je Person (gleiche Rechnung wie der Kontoauszug), nur bei Änderung. Die Club App zeigt sie in „Mein Stundenkonto“ als bestätigt.",
@@ -164,7 +165,7 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-04T05:49:08.470Z",
+  "generatedAt": "2026-12-04T06:14:11.016Z",
   "totalRuntimeBytes": 37398906,
   "files": [
     {
@@ -346,7 +347,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36227,
-      "sha256": "8364ddf0e50d58e622b1c30c847e8753d313989934d09b63bf4f489e8ab43069",
+      "sha256": "ecb4e816f5c64bf6a5861c70c8f97a6ff2fa552426e3612df27c0ec81a23dc7e",
       "runtime": true,
       "forceRefresh": true
     },

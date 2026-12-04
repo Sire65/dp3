@@ -44,6 +44,7 @@ const manifest={
   schema:'KC_DP_UPDATE_MANIFEST_V1',app:'KC DP2',version,build,stage,
   cacheName:`kc-dp-release-${version}-b${build}`,
   releaseNotes:[
+    'Build 336 RC: Tausch der Club App direkt in DP2 bestätigen oder ablehnen (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN): ✅ Bestätigen / ✖ Ablehnen im Dialog „🔁 Tauschbörse der Club App“; bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen. Neue Buildnummer, weil Build 335 und dieser Stand gleichzeitig veröffentlicht wurden.',
     'Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App. Neu: Bestätigen und Ablehnen direkt im Dialog (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN, kc_dp_dienst_tausch_entscheiden) – bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen.',
     'Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.',
     'Build 326 RC: Kontoauszug für die Club App (KICC-F-113): DP2 veröffentlicht im Auto-Sync die gezählten Ist-Zeilen je Person (gleiche Rechnung wie der Kontoauszug), nur bei Änderung. Die Club App zeigt sie in „Mein Stundenkonto“ als bestätigt.',
