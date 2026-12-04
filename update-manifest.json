@@ -165,8 +165,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-04T07:34:45.323Z",
-  "totalRuntimeBytes": 37399782,
+  "generatedAt": "2026-12-04T07:36:59.717Z",
+  "totalRuntimeBytes": 37400618,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -1207,8 +1207,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 270538,
-      "sha256": "1202ac55c0177ea02fdccf34fe9d5b75ef5fc3687b19e32ca38705ab45eeb0bc",
+      "bytes": 271142,
+      "sha256": "0e5eb3e7db01f158afea92cc2ee7a1e51f8c2cb923f8ee8f441e734dc395d233",
       "runtime": true
     },
     {
@@ -2082,8 +2082,8 @@
     {
       "path": "src/ui/shift-staffing.js",
       "installPath": "src/ui/shift-staffing.js",
-      "bytes": 3374,
-      "sha256": "1fc0685ec0891c2f1de3544d916927d9e9d9a480c1b4538193cffe55c71693ee",
+      "bytes": 3530,
+      "sha256": "0635688d35385df71c1c1cc4a10385ca601eebe3cbe69f7040cd4d022baa0800",
       "runtime": true
     },
     {
@@ -2292,8 +2292,8 @@
     {
       "path": "src/ui/wish-bar-composite.js",
       "installPath": "src/ui/wish-bar-composite.js",
-      "bytes": 13021,
-      "sha256": "78b285b90c7a83a7ffc1830aad98aaf2f8d9c560083885f2de78a1a945d36f12",
+      "bytes": 13045,
+      "sha256": "f9b765df3fba52518629edc2068f550d6722a1aef40396fda62f694728b3a40f",
       "runtime": true
     },
     {
@@ -2369,8 +2369,8 @@
     {
       "path": "src/ui/wish-staffing.js",
       "installPath": "src/ui/wish-staffing.js",
-      "bytes": 10117,
-      "sha256": "aa19be8ccdd39000cfe74e7fb46a1dea1cc4112c61799948a9929c5b1da0fff1",
+      "bytes": 10169,
+      "sha256": "b4758c87e7e1a9abb1bad6117d37bd972475fe4b9830cabee0040655ffac22de",
       "runtime": true
     },
     {
