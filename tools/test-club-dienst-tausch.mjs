@@ -76,13 +76,34 @@ assert.equal(T.apply().skipped,'rights');K.auth.has=has;
 const snap=T.snapshot();T.restore(snap);assert.ok(byRef('CT-S1').uebernommenAm,'Merker bleibt');
 // 8. Unvollständige Zeilen werden ignoriert
 assert.equal(T.merge([T.fromRemote({id:'x',status:'offen'})]),0);
-// 9. Verdrahtung
+// 9. Planer entscheidet in DP2 (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN): bestätigen schreibt sofort um, ablehnen nur Status; Regeln vor dem Aufruf
+{
+  const entsch=[];K.supabaseConnection.dienstTauschEntscheiden=async(a)=>{entsch.push(a);return {id:a.id,status:a.aktion==='bestaetigen'?'bestaetigt':'abgelehnt',an_person:bernd,entschieden_am:'2026-12-04T12:00:00Z',grund:a.grund};};
+  K.shifts.push({id:'CT-S6',personId:carla,date:day,start:9,end:11,zone:'back',area:'Küche',layer:'planned',breakMinutes:0,status:'published',version:1});
+  T.merge([T.fromRemote(row('00000000-0000-4000-9335-000000000006','CT-S6',carla,bernd,'uebernommen',9,11)),T.fromRemote(row('00000000-0000-4000-9335-000000000007','CT-S7',anna,null,'offen',8,9))]);
+  const r6=T.byId('00000000-0000-4000-9335-000000000006'),r7=T.byId('00000000-0000-4000-9335-000000000007');
+  assert.equal(T.canDecide(r6),true);assert.equal(T.canDecide(r7),true);assert.equal(T.canDecide(byRef('CT-S1')),false,'bestätigte nicht mehr');
+  await assert.rejects(T.decide(r7.id,'bestaetigen'),/niemand übernommen/);assert.equal(entsch.length,0,'Regel vor dem Aufruf');
+  const q0=queue.length,d1=await T.decide(r6.id,'bestaetigen');
+  assert.deepEqual({...d1},{status:'bestaetigt',applied:'umgeschrieben'});assert.deepEqual({...entsch[0]},{id:r6.id,aktion:'bestaetigen',grund:null});
+  assert.equal(K.shifts.find(s=>s.id==='CT-S6').personId,bernd,'sofort im Sollplan');assert.equal(queue.length,q0+1,'eine Synchronisierung');
+  assert.ok(audit.some(a=>a.action==='swap.club.decide'&&a.entityId===r6.id),'Prüfprotokoll Entscheidung');
+  const d2=await T.decide(r7.id,'ablehnen',{grund:' Bereich voll '});
+  assert.equal(d2.status,'abgelehnt');assert.equal(entsch[1].grund,'Bereich voll');assert.equal(K.shifts.find(s=>s.id==='CT-S2').personId,anna,'Ablehnen ändert den Plan nicht');
+  const has2=K.auth.has;K.auth.has=p=>p==='roster.swap.resolve'?false:has2(p);
+  T.merge([T.fromRemote(row('00000000-0000-4000-9335-000000000008','CT-S8',anna,bernd,'uebernommen',7,8))]);
+  assert.equal(T.canDecide(T.byId('00000000-0000-4000-9335-000000000008')),false);await assert.rejects(T.decide('00000000-0000-4000-9335-000000000008','bestaetigen'),/Planerrecht/);
+  K.auth.has=has2;assert.equal(entsch.length,2,'ohne Recht kein Aufruf');
+}
+// 10. Verdrahtung
 const read=f=>readFile(path.join(root,f),'utf8');
 const [idx,sync,prov,menu,app]=await Promise.all(['index.html','src/core/auto-sync.js','src/adapters/supabase-provider.js','src/ui/register-actions.js','src/ui/app.js'].map(read));
 assert.ok(idx.includes('src/core/club-dienst-tausch.js?v=0.20.0-b335')&&idx.includes('src/ui/club-dienst-tausch-ui.js?v=0.20.0-b335'),'Skripte eingebunden');
 assert.ok(idx.indexOf('src/core/ist-rueckmeldung.js')<idx.indexOf('src/core/club-dienst-tausch.js'),'nach der Ist-Rückmeldung (gemeinsame Zeitrechnung)');
 assert.ok(/K\.clubDienstTausch\?\.poll\?\.\(\)/.test(sync),'Auto-Sync-Takt');
 assert.ok(/\/rest\/v1\/rpc\/kc_dp_dienst_tausch_liste/.test(prov)&&/dienstTausch\}|,dienstTausch[,}]/.test(prov),'Supabase-Funktion');
+assert.ok(/\/rest\/v1\/rpc\/kc_dp_dienst_tausch_entscheiden/.test(prov)&&/,dienstTauschEntscheiden[,}]/.test(prov),'Supabase-Funktion Entscheiden');
+const ui=await read('src/ui/club-dienst-tausch-ui.js');assert.ok(ui.includes('data-ct-ok')&&ui.includes('data-ct-nein')&&ui.includes("core().decide(id,aktion,{grund})"),'Knöpfe im Dialog');
 assert.ok(menu.includes("['club-tausch','🔁 Tauschbörse der Club App']")&&menu.includes("action==='club-tausch'"),'Menü Soll');
 assert.ok(app.includes("['clubTausch',K.clubDienstTausch?.snapshot?.()")&&app.includes("'istRueckmeldungen','clubTausch']")&&app.includes("K.clubDienstTausch?.restore?.(vals[keys.indexOf('clubTausch')])"),'Speichern und Laden');
 console.log('Club-Tauschbörse: ok');

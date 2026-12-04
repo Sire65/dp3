@@ -11,11 +11,12 @@
 //   Steht er bei einer dritten Person (Planer hat inzwischen anders entschieden): Konflikt, nichts ändern.
 // - Jedes Angebot wird höchstens einmal umgeschrieben (Merker uebernommenAm). Ändert der Planer den Dienst danach in DP2, gilt DP2.
 // - Prüfhinweise (Einsatzregeln, Überschneidungen) verhindern das Umschreiben nicht – der Planer hat in der Club App bestätigt; sie werden angezeigt.
-// - Nichts in kc_club_dienst_tausch ändern (nur lesen).
+// - kc_club_dienst_tausch nur lesen – einzige Ausnahme: der Planer bestätigt/lehnt ab (decide → kc_dp_dienst_tausch_entscheiden; gleiche Regeln wie
+//   die Club App, die Datenbank prüft; der Club-Server schickt danach dieselben Mitteilungen). KC-DP-CLUB-TAUSCH-ENTSCHEIDEN.
 (function(){
   'use strict';
   const K=window.KCDP=window.KCDP||{};
-  const VERSION='0.1.0';
+  const VERSION='0.2.0';
   const POLL_MS=5*60000;
   const SICHTBAR=['offen','uebernommen','bestaetigt'];
   K.clubTausch=Array.isArray(K.clubTausch)?K.clubTausch:[];
@@ -58,7 +59,7 @@
   function stateOf(r){
     const base={row:r,zeit:`${fmt(r.start)}–${fmt(r.end)}`};
     if(r.status==='offen')return {...base,code:'gesucht',icon:'🙋',text:'sucht Ersatz'};
-    if(r.status==='uebernommen')return {...base,code:'wartet',icon:'⏳',text:`übernommen von ${name(r.anPerson)} – wartet auf Bestätigung in der Club App`};
+    if(r.status==='uebernommen')return {...base,code:'wartet',icon:'⏳',text:`übernommen von ${name(r.anPerson)} – wartet auf Bestätigung`};
     if(r.status!=='bestaetigt')return {...base,code:r.status||'unbekannt',icon:'ℹ️',text:r.status==='abgelehnt'?'abgelehnt':r.status==='zurueckgezogen'?'zurückgezogen':'unbekannt'};
     const s=shiftFor(r);
     if(!s)return {...base,code:'dienst_fehlt',icon:'⚠',text:'bestätigt – Dienst nicht mehr im Sollplan (geändert oder gelöscht)'};
@@ -114,6 +115,28 @@
     pulling=pull().finally(()=>{pulling=null;});return pulling;
   }
 
+  // Planer entscheidet in DP2: bestätigen (nur „übernommen“) oder ablehnen („offen“/„übernommen“). Bei Bestätigung sofort in den Sollplan umschreiben.
+  const canDecide=r=>!!r&&canApply()&&!!K.supabaseConnection?.dienstTauschEntscheiden&&(r.status==='uebernommen'||r.status==='offen');
+  async function decide(id,aktion,{grund=''}={}){
+    const r=byId(id);
+    if(!r)throw new Error('Angebot nicht gefunden.');
+    if(!canApply())throw new Error('Nur mit Planerrecht.');
+    if(!K.supabaseConnection?.dienstTauschEntscheiden)throw new Error('Supabase-Verbindung nicht bereit.');
+    if(aktion==='bestaetigen'&&r.status!=='uebernommen')throw new Error('Noch hat niemand übernommen.');
+    if(aktion==='ablehnen'&&!['offen','uebernommen'].includes(r.status))throw new Error('Das geht in diesem Stand nicht mehr.');
+    if(!['bestaetigen','ablehnen'].includes(aktion))throw new Error('Unbekannte Aktion.');
+    const res=await K.supabaseConnection.dienstTauschEntscheiden({id:r.id,aktion,grund:String(grund||'').trim()||null});
+    const before=clone(r);
+    r.status=res?.status||(aktion==='bestaetigen'?'bestaetigt':'abgelehnt');r.entschiedenAm=res?.entschieden_am||new Date().toISOString();r.grund=res?.grund||'';
+    if(res?.an_person)r.anPerson=res.an_person;
+    K.recordAudit?.('swap.club.decide',{entity:'club_tausch',entityId:r.id,before,after:clone(r),reason:`${aktion==='bestaetigen'?'Bestätigt':'Abgelehnt'} in DP2: ${name(r.vonPerson)}${r.anPerson?' → '+name(r.anPerson):''}${r.grund?' · '+r.grund:''}`});
+    const applied=r.status==='bestaetigt'?applyOne(r):'keine';
+    if(applied==='umgeschrieben')K.refreshWorkflowState?.();
+    notify();
+    try{await K.persistAll?.();}catch(_){/* Speicherfehler meldet die App selbst */}
+    return {status:r.status,applied};
+  }
+
   function list({filter='aktiv'}={}){
     const rows=K.clubTausch.filter(r=>filter==='alle'?true:filter==='wartet'?r.status==='uebernommen':filter==='gesucht'?r.status==='offen':filter==='bestaetigt'?r.status==='bestaetigt':SICHTBAR.includes(r.status)&&(r.status!=='bestaetigt'||stateOf(r).code!=='uebernommen'));
     return rows.sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.start)-Number(b.start));
@@ -127,5 +150,5 @@
   const listeners=new Set();
   function notify(){listeners.forEach(fn=>{try{fn()}catch(_){}});}
 
-  K.clubDienstTausch={VERSION,fromRemote,merge,pull,poll,apply,applyOne,shiftFor,stateOf,list,counts,forShift,restore,snapshot,byId,onChange:fn=>{listeners.add(fn);return ()=>listeners.delete(fn);}};
+  K.clubDienstTausch={VERSION,fromRemote,merge,pull,poll,apply,applyOne,shiftFor,stateOf,decide,canDecide,list,counts,forShift,restore,snapshot,byId,onChange:fn=>{listeners.add(fn);return ()=>listeners.delete(fn);}};
 })();

@@ -6,7 +6,7 @@
   "stage": "RC",
   "cacheName": "kc-dp-release-0.20.0-b335",
   "releaseNotes": [
-    "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App.",
+    "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App. Neu: Bestätigen und Ablehnen direkt im Dialog (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN, kc_dp_dienst_tausch_entscheiden) – bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen.",
     "Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.",
     "Build 326 RC: Kontoauszug für die Club App (KICC-F-113): DP2 veröffentlicht im Auto-Sync die gezählten Ist-Zeilen je Person (gleiche Rechnung wie der Kontoauszug), nur bei Änderung. Die Club App zeigt sie in „Mein Stundenkonto“ als bestätigt.",
     "Build 325 RC: Zeit aus der Erstattung (KICC-F-112): Mitglieder reichen in der Club-App mit Fahrtkosten oder Einkauf auch ihre Zeit ein. Sie ist ohne Freigabe bestätigt; DP2 bucht sie im Auto-Sync automatisch als Ist ins Stundenkonto und nimmt sie zurück, wenn der Kassenwart den Antrag ablehnt. Planer: Reiter „Automatisch (Erstattung)“, Rücknahme nur mit Grund. Neu: Sondereinsatz „Ständig (jeder Tag)“, z. B. Besorgungen & Fahrten.",
@@ -164,8 +164,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-04T04:50:20.520Z",
-  "totalRuntimeBytes": 37394449,
+  "generatedAt": "2026-12-04T05:49:08.470Z",
+  "totalRuntimeBytes": 37398906,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -590,8 +590,8 @@
     {
       "path": "src/adapters/supabase-provider.js",
       "installPath": "src/adapters/supabase-provider.js",
-      "bytes": 34660,
-      "sha256": "13bad988638680e60385d8e22834950325adaef2c9c705e8805fe955d75d3c81",
+      "bytes": 35319,
+      "sha256": "a529a5b3f0507f0b3669ba49f32262215fbdbc9c1c12982d5cc690dcaa8c282a",
       "runtime": true
     },
     {
@@ -667,8 +667,8 @@
     {
       "path": "src/core/club-dienst-tausch.js",
       "installPath": "src/core/club-dienst-tausch.js",
-      "bytes": 9994,
-      "sha256": "6422099149456c4e3d1aed29718dc08ac540bebd7c45f82624845ae1201282c4",
+      "bytes": 12024,
+      "sha256": "95f7642031bda5280bdc4dd0ea82e0aea16dc0501b56d22d0e3bda4b3b59841c",
       "runtime": true
     },
     {
@@ -1262,8 +1262,8 @@
     {
       "path": "src/ui/club-dienst-tausch-ui.js",
       "installPath": "src/ui/club-dienst-tausch-ui.js",
-      "bytes": 4833,
-      "sha256": "e57465475866683780d6e0298c4c191a5d26e7d0d69841e993f59b37ec2bdc69",
+      "bytes": 6601,
+      "sha256": "73e10199fd4eecf9b70791a5f4ffedfb8b1cc940ff5fffac5560d769b09d959e",
       "runtime": true
     },
     {
