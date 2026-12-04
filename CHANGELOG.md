@@ -1,3 +1,8 @@
+## Build 338 – Zeitraster der Tagesplanung
+
+- Tagesraster und Besetzungsanzeige reichen bis zum Ende vorhandener Dienste. Zusätzliche Stunden außerhalb der Regelzeit ändern den Bedarf nicht.
+- Regressionstest für Soll/Ist, ausgeblendete Datensätze und stabile Personenzuordnung.
+
 ## Build 337 RC – Veralteten Verantwortungszusatz aus Planungsprofil entfernen
 
 Der bisherige Verantwortungszusatz des betroffenen Planungsprofils entfällt in Anzeige und neu erzeugten Plänen. Auch aus älteren gespeicherten Personenständen und erneuten Personenimporten wird der Zusatz gezielt entfernt. Andere Qualifikationen, Dienstzeiten und Anmelde-/Administratorrechte bleiben erhalten. Aktuelle Diensttausch-Funktionen übernommen.

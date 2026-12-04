@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const source=await readFile('src/ui/app.js','utf8');
+const d={date:'2030-12-03',start:8,end:18,type:'prep'};
+const K={state:{layer:'planned'},shifts:[{id:'one',personId:'B',date:d.date,start:16,end:19},{id:'two',personId:'A',date:d.date,start:9,end:12}],standbyFor:()=>[],wishesFor:()=>[],actualShifts:[]};
+const before=JSON.stringify(K);
+const ctx=vm.createContext({K,activeLayerShifts:()=>K.state.layer==='actual'?K.actualShifts:K.state.layer==='compare'?[...K.shifts,...K.actualShifts]:K.shifts});
+vm.runInContext(source.match(/function displayEnd\(d\)\{[^\r\n]+/)[0],ctx);
+assert.equal(ctx.displayEnd(d),19);
+K.shifts.push({date:d.date,end:25,status:'deleted'});assert.equal(ctx.displayEnd(d),19);K.shifts.pop();
+K.actualShifts=[{date:d.date,start:17,end:20.5}];K.state.layer='actual';assert.equal(ctx.displayEnd(d),21);K.state.layer='compare';assert.equal(ctx.displayEnd(d),21);
+K.state.layer='wish';assert.equal(ctx.displayEnd(d),18);
+K.state.layer='planned';K.actualShifts=[];assert.equal(JSON.stringify(K),before,'display must never alter data');
+const htmlStart=source.indexOf('function renderDay()'),htmlEnd=source.indexOf('function wishClass',htmlStart),render=source.slice(htmlStart,htmlEnd);
+assert.match(render,/records.filter\(r=>r.personId===p.personId\)/,'bars must join by stable person ID, not sorted row index');
+const ui=await readFile('src/ui/shift-staffing.js','utf8');const points=[];K.shiftStaffing={slot:(day,start,end)=>{points.push([start,end]);return {start,end,counts:Object.fromEntries(['total','special'].map(k=>[k,{min:0,max:0}])),req:{},parts:[],status:'good'};}};K.wishStaffingView={preferences:()=>({showAreas:false})};ctx.window={KCDP:K};vm.runInContext(ui,ctx);const html=K.shiftStaffingView.html(d,(19-d.start)*92);assert.deepEqual(points.at(-1),[18,19]);assert.match(html,/18:00/);assert.match(html,/bis 19:00/);assert.equal(d.end,18,'demand window must remain unchanged');
+console.log('PASS timeline range: late duties, fractional actual end, deleted records, layer switching, stable person IDs and aligned staffing hours');
