@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 337,
+  "build": 338,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b337",
+  "cacheName": "kc-dp-release-0.20.0-b338",
   "releaseNotes": [
     "Build 336 RC: Tausch der Club App direkt in DP2 bestätigen oder ablehnen (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN): ✅ Bestätigen / ✖ Ablehnen im Dialog „🔁 Tauschbörse der Club App“; bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen. Neue Buildnummer, weil Build 335 und dieser Stand gleichzeitig veröffentlicht wurden.",
     "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App. Neu: Bestätigen und Ablehnen direkt im Dialog (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN, kc_dp_dienst_tausch_entscheiden) – bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen.",
@@ -165,8 +165,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-04T07:13:32.215Z",
-  "totalRuntimeBytes": 37399246,
+  "generatedAt": "2026-12-04T07:36:59.717Z",
+  "totalRuntimeBytes": 37400618,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -347,7 +347,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36227,
-      "sha256": "94ad349ec5bf24b3eaff814dc96982ef507ef7493d8edc004eba78eff432ba56",
+      "sha256": "d5aff657400233b11264c0ba0e039e0956fad20787604a603ff99a089f01384a",
       "runtime": true,
       "forceRefresh": true
     },
@@ -1207,8 +1207,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 270177,
-      "sha256": "fa9b57135d86abfc718adbec441a8cf530b9362ee04a1d710f8772cfbd972324",
+      "bytes": 271142,
+      "sha256": "0e5eb3e7db01f158afea92cc2ee7a1e51f8c2cb923f8ee8f441e734dc395d233",
       "runtime": true
     },
     {
@@ -2082,8 +2082,8 @@
     {
       "path": "src/ui/shift-staffing.js",
       "installPath": "src/ui/shift-staffing.js",
-      "bytes": 3199,
-      "sha256": "a384b76199c6da5d3ca6d6fa83ca1edc76336f396b9452f4841523c4641b74ad",
+      "bytes": 3530,
+      "sha256": "0635688d35385df71c1c1cc4a10385ca601eebe3cbe69f7040cd4d022baa0800",
       "runtime": true
     },
     {
@@ -2292,8 +2292,8 @@
     {
       "path": "src/ui/wish-bar-composite.js",
       "installPath": "src/ui/wish-bar-composite.js",
-      "bytes": 13021,
-      "sha256": "78b285b90c7a83a7ffc1830aad98aaf2f8d9c560083885f2de78a1a945d36f12",
+      "bytes": 13045,
+      "sha256": "f9b765df3fba52518629edc2068f550d6722a1aef40396fda62f694728b3a40f",
       "runtime": true
     },
     {
@@ -2369,8 +2369,8 @@
     {
       "path": "src/ui/wish-staffing.js",
       "installPath": "src/ui/wish-staffing.js",
-      "bytes": 10117,
-      "sha256": "aa19be8ccdd39000cfe74e7fb46a1dea1cc4112c61799948a9929c5b1da0fff1",
+      "bytes": 10169,
+      "sha256": "b4758c87e7e1a9abb1bad6117d37bd972475fe4b9830cabee0040655ffac22de",
       "runtime": true
     },
     {
