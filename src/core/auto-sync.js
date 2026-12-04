@@ -22,6 +22,8 @@
      try{await K.clubWishInbox?.runNow?.();}catch(e){/* eigener Status, nächster Takt */}
      // Build 307: Ist-Rückmeldungen der Mitglieder (höchstens alle 5 Min., nur Planerrollen) – eigener Status, nächster Takt.
      try{await K.istRueckmeldung?.poll?.();}catch(e){/* nächster Takt */}
+     // Build 335 (KC-DP-CLUB-TAUSCH): Tauschbörse der Club App – bestätigte Übergaben in den Sollplan (höchstens alle 5 Min., nur Planerrollen).
+     try{await K.clubDienstTausch?.poll?.();}catch(e){/* nächster Takt */}
      // Build 325 (KICC-F-112): Zeit aus Erstattungen automatisch buchen/ausbuchen (höchstens alle 5 Min., nur Planerrollen).
      try{await K.hourReportsCore?.autoPoll?.();}catch(e){/* nächster Takt */}
      // Build 326 (KICC-F-113): Kontoauszug-Zeilen für „Mein Stundenkonto“ der Club App (nur bei Änderung, höchstens alle 5 Min.).

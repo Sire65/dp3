@@ -1,0 +1,88 @@
+// Build 335 · KC-DP-CLUB-TAUSCH: Tauschbörse der Club App im Dienstplan. Bestätigte Übergaben gehen genau einmal in den Sollplan,
+// Konflikte und fehlende Dienste bleiben unverändert, Probe-/fremde Angaben werden nie umgeschrieben, ohne Planerrecht nichts.
+// Offline: Supabase wird nachgebildet, es gibt keinen Netzaufruf.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const root=path.resolve(import.meta.dirname,'..');
+const document={readyState:'complete',write:()=>{},addEventListener:()=>{},querySelector:()=>null,querySelectorAll:()=>[],getElementById:()=>null,body:{}};
+class MutationObserver{observe(){}}
+const noNet=()=>{throw new Error('Kein Netzaufruf im Test erlaubt');};
+const context=vm.createContext({window:{},document,MutationObserver,console,setTimeout,clearTimeout,structuredClone,fetch:noNet,CSS:{escape:x=>x},queueMicrotask,CustomEvent:class{},prompt:()=>null});
+context.window.addEventListener=()=>{};context.window.dispatchEvent=()=>{};
+for(const file of ['src/core/model.js','src/core/auth.js','src/core/configuration.js','src/core/planning.js','src/core/workflow.js','src/core/ist-rueckmeldung.js','src/core/club-dienst-tausch.js']){
+  vm.runInContext(await readFile(path.join(root,file),'utf8'),context,{filename:file});
+}
+const K=context.window.KCDP,T=K.clubDienstTausch;
+const audit=[],queue=[];K.recordAudit=(a,m)=>audit.push({action:a,...m});K.sync={enqueue:x=>queue.push(x)};let persisted=0;K.persistAll=async()=>{persisted++;return true;};
+assert.equal(K.currentUser.role,'planner');
+const [anna,bernd,carla]=K.people.filter(p=>p.active&&p.personType==='member').map(p=>p.personId);
+const day='2026-12-09';
+K.shifts=[
+  {id:'CT-S1',personId:anna,date:day,start:16,end:20,zone:'back',area:'Küche',layer:'planned',breakMinutes:0,status:'published',version:3},
+  {id:'CT-S2',personId:anna,date:day,start:11,end:14,zone:'front',area:'Verkauf',layer:'planned',breakMinutes:0,status:'published',version:1},
+  {id:'CT-S3',personId:carla,date:day,start:11,end:14,zone:'front',area:'Verkauf',layer:'planned',breakMinutes:0,status:'published',version:1},
+  {id:'CT-S4',personId:bernd,date:day,start:18,end:22,zone:'back',area:'Küche',layer:'planned',breakMinutes:0,status:'published',version:1}
+];
+// 16:00 Berlin (Winterzeit) = 15:00Z
+const ts=(h)=>new Date(Date.parse(day+'T00:00:00Z')+(h-1)*3600000).toISOString().replace('.000Z','+00:00');
+const row=(id,ref,von,an,status,s,e,extra={})=>({id,event_id:'KC-WM-2026',dienst_ref:ref,von_person:von,an_person:an,status,work_date:day,start_zeit:ts(s),ende_zeit:ts(e),pause_min:0,bereich:'Küche',zone:'back',nachricht:'Termin dazwischen',grund:null,an_am:null,entschieden_am:null,erstellt_am:'2026-12-01T10:00:00Z',geaendert_am:'2026-12-02T10:00:00Z',...extra});
+let remote=[
+  row('00000000-0000-4000-9335-000000000001','CT-S1',anna,bernd,'bestaetigt',16,20),   // wird umgeschrieben
+  row('00000000-0000-4000-9335-000000000002','CT-S2',anna,null,'offen',11,14),         // sucht Ersatz
+  row('00000000-0000-4000-9335-000000000003','CT-S3',carla,bernd,'uebernommen',11,14),  // wartet auf Bestätigung
+  row('00000000-0000-4000-9335-000000000004','CT-S4',carla,anna,'bestaetigt',18,22),   // Konflikt: Dienst steht bei Bernd
+  row('00000000-0000-4000-9335-000000000005','CT-FEHLT',anna,bernd,'bestaetigt',9,10)  // Dienst nicht im Plan
+];
+const calls=[];K.supabaseConnection={dienstTausch:async(a)=>{calls.push(a);return JSON.parse(JSON.stringify(remote));}};
+
+// 1. Abholen: Zeiten umgerechnet, bestätigte Übergabe umgeschrieben
+const r1=await T.pull();
+assert.equal(r1.received,5);assert.equal(calls.length,1);assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(calls[0].von)&&/^\d{4}-\d{2}-\d{2}$/.test(calls[0].bis),'Zeitraum als Datum');
+const s1=K.shifts.find(s=>s.id==='CT-S1');
+assert.equal(s1.personId,bernd,'Dienst geht auf das übernehmende Mitglied');assert.equal(s1.version,4);assert.equal(s1.clubTauschId,'00000000-0000-4000-9335-000000000001');
+assert.equal(r1.applied.umgeschrieben,1);assert.equal(r1.applied.konflikt,1);assert.equal(r1.applied.dienst_fehlt,1);
+assert.equal(queue.filter(q=>q.entity==='shift'&&q.payload.id==='CT-S1').length,1,'genau eine Synchronisierung');
+assert.ok(audit.some(a=>a.action==='swap.club.apply'&&a.entityId==='CT-S1'),'Prüfprotokoll');
+assert.ok(persisted>=1,'gespeichert');
+const byRef=ref=>K.clubTausch.find(r=>r.dienstRef===ref);
+assert.equal(byRef('CT-S1').start,16);assert.equal(byRef('CT-S1').end,20);
+// 2. Konflikt und fehlender Dienst bleiben unverändert
+assert.equal(K.shifts.find(s=>s.id==='CT-S4').personId,bernd,'Konflikt: nichts ändern');
+assert.equal(T.stateOf(byRef('CT-S4')).code,'konflikt');assert.equal(T.stateOf(byRef('CT-FEHLT')).code,'dienst_fehlt');
+assert.equal(K.shifts.find(s=>s.id==='CT-S2').personId,anna,'offenes Angebot ändert nichts');
+assert.equal(K.shifts.find(s=>s.id==='CT-S3').personId,carla,'übernommen, aber nicht bestätigt ändert nichts');
+assert.equal(T.stateOf(byRef('CT-S1')).code,'uebernommen');assert.equal(T.stateOf(byRef('CT-S2')).code,'gesucht');assert.equal(T.stateOf(byRef('CT-S3')).code,'wartet');
+// 3. Planer-Liste und Zähler
+const n=T.counts();assert.equal(n.wartet,1);assert.equal(n.gesucht,1);assert.equal(n.bestaetigt,3);assert.equal(n.konflikt,2);
+assert.deepEqual([...T.list({filter:'wartet'}).map(r=>r.dienstRef)],['CT-S3']);
+assert.ok(!T.list().some(r=>r.dienstRef==='CT-S1'),'erledigte Übergabe steht nicht mehr unter „Offen“');
+assert.equal(T.forShift(K.shifts.find(s=>s.id==='CT-S2'))?.status,'offen');
+// 4. Genau einmal: erneutes Abholen schreibt nichts mehr; ändert der Planer den Dienst zurück, gilt DP2
+const q1=queue.length;await T.poll({force:true});assert.equal(queue.length,q1,'kein zweites Umschreiben');
+s1.personId=anna;const r2=await T.pull();assert.equal(r2.applied.umgeschrieben,0);assert.equal(s1.personId,anna,'DP2-Änderung des Planers bleibt');
+assert.match(T.stateOf(byRef('CT-S1')).text,/zurückgeändert/);
+// 5. Neue Bestätigung später (wartet → bestätigt) wird übernommen
+remote=remote.map(r=>r.dienst_ref==='CT-S3'?{...r,status:'bestaetigt',geaendert_am:'2026-12-03T10:00:00Z'}:r);
+const r3=await T.pull();assert.equal(r3.applied.umgeschrieben,1);assert.equal(K.shifts.find(s=>s.id==='CT-S3').personId,bernd);
+// 6. Ohne Planerrecht: nichts umschreiben, kein Abholen im Takt
+const has=K.auth.has;K.auth.has=p=>p==='roster.swap.resolve'?false:has(p);
+remote=remote.map(r=>r.dienst_ref==='CT-S2'?{...r,status:'bestaetigt',an_person:carla}:r);
+assert.equal((await T.poll({force:true})).reason,'role');
+assert.equal(T.apply().skipped,'rights');K.auth.has=has;
+// 7. Speichern/Wiederherstellen behält den Merker „einmal übernommen“
+const snap=T.snapshot();T.restore(snap);assert.ok(byRef('CT-S1').uebernommenAm,'Merker bleibt');
+// 8. Unvollständige Zeilen werden ignoriert
+assert.equal(T.merge([T.fromRemote({id:'x',status:'offen'})]),0);
+// 9. Verdrahtung
+const read=f=>readFile(path.join(root,f),'utf8');
+const [idx,sync,prov,menu,app]=await Promise.all(['index.html','src/core/auto-sync.js','src/adapters/supabase-provider.js','src/ui/register-actions.js','src/ui/app.js'].map(read));
+assert.ok(idx.includes('src/core/club-dienst-tausch.js?v=0.20.0-b335')&&idx.includes('src/ui/club-dienst-tausch-ui.js?v=0.20.0-b335'),'Skripte eingebunden');
+assert.ok(idx.indexOf('src/core/ist-rueckmeldung.js')<idx.indexOf('src/core/club-dienst-tausch.js'),'nach der Ist-Rückmeldung (gemeinsame Zeitrechnung)');
+assert.ok(/K\.clubDienstTausch\?\.poll\?\.\(\)/.test(sync),'Auto-Sync-Takt');
+assert.ok(/\/rest\/v1\/rpc\/kc_dp_dienst_tausch_liste/.test(prov)&&/dienstTausch\}|,dienstTausch[,}]/.test(prov),'Supabase-Funktion');
+assert.ok(menu.includes("['club-tausch','🔁 Tauschbörse der Club App']")&&menu.includes("action==='club-tausch'"),'Menü Soll');
+assert.ok(app.includes("['clubTausch',K.clubDienstTausch?.snapshot?.()")&&app.includes("'istRueckmeldungen','clubTausch']")&&app.includes("K.clubDienstTausch?.restore?.(vals[keys.indexOf('clubTausch')])"),'Speichern und Laden');
+console.log('Club-Tauschbörse: ok');

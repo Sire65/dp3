@@ -2,10 +2,11 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 334,
+  "build": 335,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b334",
+  "cacheName": "kc-dp-release-0.20.0-b335",
   "releaseNotes": [
+    "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App.",
     "Build 327 RC: Unvollständige Sollplan-Übernahmen bleiben sichtbar offen. Keine falsche Vollquittung; erneute Prüfung ohne Dubletten. Persönliche Einsatzgrenzen bleiben wirksam.",
     "Build 326 RC: Kontoauszug für die Club App (KICC-F-113): DP2 veröffentlicht im Auto-Sync die gezählten Ist-Zeilen je Person (gleiche Rechnung wie der Kontoauszug), nur bei Änderung. Die Club App zeigt sie in „Mein Stundenkonto“ als bestätigt.",
     "Build 325 RC: Zeit aus der Erstattung (KICC-F-112): Mitglieder reichen in der Club-App mit Fahrtkosten oder Einkauf auch ihre Zeit ein. Sie ist ohne Freigabe bestätigt; DP2 bucht sie im Auto-Sync automatisch als Ist ins Stundenkonto und nimmt sie zurück, wenn der Kassenwart den Antrag ablehnt. Planer: Reiter „Automatisch (Erstattung)“, Rücknahme nur mit Grund. Neu: Sondereinsatz „Ständig (jeder Tag)“, z. B. Besorgungen & Fahrten.",
@@ -163,8 +164,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-02T19:13:14.962Z",
-  "totalRuntimeBytes": 37378495,
+  "generatedAt": "2026-12-04T04:50:20.520Z",
+  "totalRuntimeBytes": 37394449,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -344,8 +345,8 @@
     {
       "path": "index.html",
       "installPath": "index.html",
-      "bytes": 36078,
-      "sha256": "80b4e00175d1f3a3db5c6fbe685401338fe73b0ae3909ed20eaee60e07ae3b25",
+      "bytes": 36227,
+      "sha256": "8364ddf0e50d58e622b1c30c847e8753d313989934d09b63bf4f489e8ab43069",
       "runtime": true,
       "forceRefresh": true
     },
@@ -589,8 +590,8 @@
     {
       "path": "src/adapters/supabase-provider.js",
       "installPath": "src/adapters/supabase-provider.js",
-      "bytes": 34166,
-      "sha256": "f1fa7ba91c9cd87efc45a326e14040cc8732b4ece5dbbe8bd40e640e6e4aa69d",
+      "bytes": 34660,
+      "sha256": "13bad988638680e60385d8e22834950325adaef2c9c705e8805fe955d75d3c81",
       "runtime": true
     },
     {
@@ -652,8 +653,8 @@
     {
       "path": "src/core/auto-sync.js",
       "installPath": "src/core/auto-sync.js",
-      "bytes": 3738,
-      "sha256": "d16c36830a9fe14789074db2893fb54651bdab1c3d879a87193aac4d23c467ea",
+      "bytes": 3966,
+      "sha256": "6dece6ee20869a341279dafc13d49322c191c5e88cd01ce6aa80bd240ad9443a",
       "runtime": true
     },
     {
@@ -661,6 +662,13 @@
       "installPath": "src/core/breaks.js",
       "bytes": 9086,
       "sha256": "6a6a8c12159258c311b12be886bce360077b9d98e11991244c1103ffab55bab4",
+      "runtime": true
+    },
+    {
+      "path": "src/core/club-dienst-tausch.js",
+      "installPath": "src/core/club-dienst-tausch.js",
+      "bytes": 9994,
+      "sha256": "6422099149456c4e3d1aed29718dc08ac540bebd7c45f82624845ae1201282c4",
       "runtime": true
     },
     {
@@ -1198,8 +1206,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 270034,
-      "sha256": "f5da3dd38e4fc4c2b1aa72ff197093ac693106934d9a630db29b4de4342e8bb2",
+      "bytes": 270177,
+      "sha256": "fa9b57135d86abfc718adbec441a8cf530b9362ee04a1d710f8772cfbd972324",
       "runtime": true
     },
     {
@@ -1249,6 +1257,13 @@
       "installPath": "src/ui/cloud-primary-ui.js",
       "bytes": 10932,
       "sha256": "1d8946374a07ba14bf4bab1839fac6461a2b6160c0979213588d10b6b58a81eb",
+      "runtime": true
+    },
+    {
+      "path": "src/ui/club-dienst-tausch-ui.js",
+      "installPath": "src/ui/club-dienst-tausch-ui.js",
+      "bytes": 4833,
+      "sha256": "e57465475866683780d6e0298c4c191a5d26e7d0d69841e993f59b37ec2bdc69",
       "runtime": true
     },
     {
@@ -1982,8 +1997,8 @@
     {
       "path": "src/ui/register-actions.js",
       "installPath": "src/ui/register-actions.js",
-      "bytes": 5391,
-      "sha256": "a423f9ea9d32b9a8e2bdcf79438f9afe1c45606cedaf355376198069a59265e2",
+      "bytes": 5504,
+      "sha256": "e2be891661f5073668ed93485042a3cda111c08e0ad62f70bcec7178a7763ba1",
       "runtime": true
     },
     {
