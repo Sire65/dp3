@@ -1,3 +1,7 @@
+## Build 337 RC – Veralteten Verantwortungszusatz aus Planungsprofil entfernen
+
+Der bisherige Verantwortungszusatz des betroffenen Planungsprofils entfällt in Anzeige und neu erzeugten Plänen. Auch aus älteren gespeicherten Personenständen und erneuten Personenimporten wird der Zusatz gezielt entfernt. Andere Qualifikationen, Dienstzeiten und Anmelde-/Administratorrechte bleiben erhalten. Aktuelle Diensttausch-Funktionen übernommen.
+
 ## Build 335 RC – Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH)
 
 Auftrag B2 aus KC-Clubapp `docs/CODEX_AUFTRAG_DIENST_TAUSCH.md`, Freigabe Hansi 04.12.2026. DP2 liest die Tauschbörse der Club App über `kc_dp_dienst_tausch_liste` (nur lesen, Probe-Angebote kommen nie an; Migration im Repo KC-Clubapp). Im Auto-Sync (höchstens alle 5 Minuten, nur mit Planerrecht `roster.swap.resolve`) werden bestätigte Übergaben in den Sollplan geschrieben: der Dienst geht von der abgebenden auf die übernehmende Person, genau einmal je Angebot, mit Prüfprotokoll und Synchronisierung; der nächste Abgleich veröffentlicht ihn. Steht der Dienst schon bei der übernehmenden Person, ist nichts zu tun; steht er bei einer dritten Person oder fehlt er, bleibt der Sollplan unverändert und der Planer sieht einen Hinweis. Neu unter Soll → Menü: „🔁 Tauschbörse der Club App“ mit „Wartet auf Bestätigung“, „Sucht Ersatz“ und „Bestätigt“. Bestätigt oder abgelehnt wird weiter in der Club App. Test: `tools/test-club-dienst-tausch.mjs`.
