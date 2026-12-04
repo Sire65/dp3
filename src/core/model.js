@@ -6,7 +6,7 @@
   // Ausgeschiedene Testkennungen dürfen nicht als Personen oder Planvorgaben erscheinen.
   const peopleData=[
     ['Frank Brösel','Vorne · Flex','member','KC-P-M0003','KC-0003','Puhbär'],
-    ['Hans-Joachim Koch','Vorne · Hinten · Verantwortung','member','KC-P-002','KC-0010','Pumuckl'],
+    ['Hans-Joachim Koch','Vorne · Hinten','member','KC-P-002','KC-0010','Pumuckl'],
     ['Dieter Zander','Hinten · Flex','member','KC-P-M0008','KC-0008','Spock'],
     ['Klaus Zander','Vorne','member','KC-P-M0009','KC-0009','Tigger'],
     ['Andrea Spahn','Vorne · Getränke','member','KC-P-M0005','KC-0005','Bibi'],

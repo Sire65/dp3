@@ -98,7 +98,8 @@ assert.equal(T.merge([T.fromRemote({id:'x',status:'offen'})]),0);
 // 10. Verdrahtung
 const read=f=>readFile(path.join(root,f),'utf8');
 const [idx,sync,prov,menu,app]=await Promise.all(['index.html','src/core/auto-sync.js','src/adapters/supabase-provider.js','src/ui/register-actions.js','src/ui/app.js'].map(read));
-assert.ok(idx.includes('src/core/club-dienst-tausch.js?v=0.20.0-b336')&&idx.includes('src/ui/club-dienst-tausch-ui.js?v=0.20.0-b336'),'Skripte eingebunden');
+const release=JSON.parse(await read('release-version.json'));
+assert.ok(idx.includes(`src/core/club-dienst-tausch.js?v=${release.version}-b${release.build}`)&&idx.includes(`src/ui/club-dienst-tausch-ui.js?v=${release.version}-b${release.build}`),'Skripte mit aktueller zentraler Buildnummer eingebunden');
 assert.ok(idx.indexOf('src/core/ist-rueckmeldung.js')<idx.indexOf('src/core/club-dienst-tausch.js'),'nach der Ist-Rückmeldung (gemeinsame Zeitrechnung)');
 assert.ok(/K\.clubDienstTausch\?\.poll\?\.\(\)/.test(sync),'Auto-Sync-Takt');
 assert.ok(/\/rest\/v1\/rpc\/kc_dp_dienst_tausch_liste/.test(prov)&&/dienstTausch\}|,dienstTausch[,}]/.test(prov),'Supabase-Funktion');

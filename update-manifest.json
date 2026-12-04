@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 336,
+  "build": 337,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b336",
+  "cacheName": "kc-dp-release-0.20.0-b337",
   "releaseNotes": [
     "Build 336 RC: Tausch der Club App direkt in DP2 bestätigen oder ablehnen (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN): ✅ Bestätigen / ✖ Ablehnen im Dialog „🔁 Tauschbörse der Club App“; bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen. Neue Buildnummer, weil Build 335 und dieser Stand gleichzeitig veröffentlicht wurden.",
     "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App. Neu: Bestätigen und Ablehnen direkt im Dialog (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN, kc_dp_dienst_tausch_entscheiden) – bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen.",
@@ -165,8 +165,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-04T06:14:11.016Z",
-  "totalRuntimeBytes": 37398906,
+  "generatedAt": "2026-12-04T07:13:32.215Z",
+  "totalRuntimeBytes": 37399246,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -347,7 +347,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36227,
-      "sha256": "ecb4e816f5c64bf6a5861c70c8f97a6ff2fa552426e3612df27c0ec81a23dc7e",
+      "sha256": "94ad349ec5bf24b3eaff814dc96982ef507ef7493d8edc004eba78eff432ba56",
       "runtime": true,
       "forceRefresh": true
     },
@@ -563,8 +563,8 @@
     {
       "path": "src/adapters/person-provider.js",
       "installPath": "src/adapters/person-provider.js",
-      "bytes": 9403,
-      "sha256": "f9600ffb990c815771d976c1e273a9d2781926fba0dbade49cdebc39547d7d78",
+      "bytes": 9760,
+      "sha256": "20ceba0ae5fc495dc2b060e09736c732ee98e8f9fae0c1a6ee30aedd0c85b261",
       "runtime": true
     },
     {
@@ -899,8 +899,8 @@
     {
       "path": "src/core/model.js",
       "installPath": "src/core/model.js",
-      "bytes": 10147,
-      "sha256": "03c14afdcf3959895c493d1e6a179781b91127faea68ea0dc4bdb7ba6c873462",
+      "bytes": 10130,
+      "sha256": "150ba2545dd76b9d81fe77858ffa1067fb18e6ce72a44e90834f6fe399eeecaa",
       "runtime": true
     },
     {
