@@ -1,3 +1,11 @@
+## Build 340 RC – Kontoauszug für die Club App: Tageszeilen (KICC-F-115 / DP2-F-KONTO-02)
+
+Club App 4.12.0 (Hansi 05.12.2026: „In Club App bei Mein Stundenkonto muss ein Button Kontoauszug hin … wie in dp3“, Konzept KICC `docs/KONZEPT-CLUB-KONTOAUSZUG.md`).
+- `src/core/konto-publish.js` 0.2.0: neben den Ist-Zeilen (V1, unverändert) veröffentlicht DP2 die **Tageszeilen des Kontoauszugs** je Person (Vertrag `KC_DP_KONTO_V2`, `kc_dp_konto_tage_publish`, Migration im Repo KC-Clubapp `20261205_kc_dp_konto_tage_published.sql`): Wunsch, Soll, Ist geprüft (mit Kennzeichen), Ist aus Buchungen (Quelle), Hinweise als Code (gemeldet, wartet, nicht da, abgelehnt …), Marker (korrigiert, Buchung fehlt …) und die Minuten Wunsch/Soll/Ist/Buchung/Sonder/gemeldet.
+- Erzeugt mit `K.personAccountPrint.buildRows` – dieselbe Rechnung wie der Kontoauszug. Nicht veröffentlicht: Gründe als Freitext, Stimmung, Präsentationsbeispiele, Testpersonen, Externe.
+- Eigener Takt im Auto-Sync (nur bei Änderung, nur Planungsrollen). Ein Fehler bei den Tageszeilen (z. B. Migration noch nicht eingespielt) hält V1 nicht auf und steht in `K.kontoPublish.state.lastTageError`.
+- Test `tools/test-konto-publish.mjs` erweitert (gleiche Summen wie der Kontoauszug, keine Freitext-Gründe, eigener Takt).
+
 ## Build 339 RC – Teil-Übernahme aus der Tauschbörse (KC-DP-CLUB-TAUSCH-TEIL)
 
 Club App 4.7.0 (Hansi 04.12.2026: „Christina kann nur einen Teil übernehmen“, KC-Clubapp `docs/KONZEPT_DIENST_TAUSCH_TEIL.md`). Angebote mit `teil=true` decken nur ein Stück des Dienstes ab.

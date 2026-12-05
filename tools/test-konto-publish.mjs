@@ -15,7 +15,7 @@ for(const file of ['src/core/model.js','src/core/auth.js','src/core/configuratio
 }
 const K=context.window.KCDP,KP=K.kontoPublish,P=K.personAccountPrint;
 K.recordAudit=()=>{};K.sync={enqueue:()=>{}};K.persistAll=async()=>true;
-assert.equal(KP.VERSION,'0.1.0');assert.equal(typeof P.counted,'function');assert.equal(typeof P.active,'function');
+assert.equal(KP.VERSION,'0.2.0');assert.equal(typeof P.counted,'function');assert.equal(typeof P.active,'function');
 const [anna,bernd]=K.people.filter(p=>p.active&&p.personType==='member').map(p=>p.personId);
 K.hourReports=[{id:'HR-E1',source:'erstattung',status:'bestaetigt'},{id:'HR-S1',source:'club_app',status:'bestaetigt'}];
 K.actualShifts=[
@@ -56,3 +56,43 @@ K.daysPublishBridge.planningMembership=async()=>({role:'planner'});
 K.supabaseConnection.publishKonto=async()=>({ok:false});
 await assert.rejects(()=>KP.publishNow(),/nicht bestätigt/);assert.match(KP.state.lastError,/nicht bestätigt/);
 console.log('✓ Kontoauszug veröffentlichen: gleiche Zählung wie der Kontoauszug, Art Stand/Sonder/Erstattung, gelöschte fehlen, Abschluss je Tag, nur Planer, nur bei Änderung');
+
+// ---------- Build 340 · KICC-F-115: Tageszeilen (Vertrag KC_DP_KONTO_V2) ----------
+K.supabaseConnection={publishKonto:async x=>({ok:true,geschrieben:x.rows.length,entfernt:0})};
+K.actualShifts[0].end=17.5;
+K.wishes=[{id:'W-1',personId:anna,date:'2026-12-04',start:10,end:18,wishType:'preferred',status:'active'}];
+K.shifts=[{id:'S-1',personId:anna,date:'2026-12-04',start:11,end:17,layer:'planned',area:'Verkauf',status:'planned'},
+  {id:'S-2',personId:anna,date:'2026-12-07',start:11,end:17,layer:'planned',area:'Verkauf',status:'planned'}];
+// Ist-Rückmeldung mit Freitext-Grund: darf NIE in die Tageszeilen
+K.istRueckmeldung={forPersonDate:(pid,d)=>pid===bernd&&d==='2026-12-05'?[{code:'abgelehnt',row:{grund:'GEHEIM-GRUND',planerGrund:'GEHEIM-PLANER',zufrieden:1},soll:'15:00–23:00',ist:'15:00–22:00'}]:[],fmt:h=>String(h)};
+const T=KP.tageRows();
+const tag=(pid,d)=>T.find(x=>x.person_id===pid&&x.work_date===d);
+const t1=tag(anna,'2026-12-04');
+assert.ok(t1,'Tag mit Wunsch/Soll/Ist vorhanden');
+assert.deepEqual(JSON.parse(JSON.stringify(t1.wunsch)).map(x=>[x.von,x.bis]),[[10,18]]);
+assert.deepEqual(JSON.parse(JSON.stringify(t1.soll)),[{von:11,bis:17,bereich:'Verkauf'}]);
+assert.equal(t1.ist.length,1);assert.equal(t1.ist[0].kennz,'ist');assert.equal(t1.ist[0].min,Math.round(P.counted(K.actualShifts[0])*60));
+assert.equal(t1.buchungen[0].quelle,'TimeClock');
+assert.equal(t1.w_min,480);assert.equal(t1.s_min,360);
+assert.ok(tag(anna,'2026-12-07').marker.includes('buchung_fehlt'),'Soll ohne Ist → Buchung fehlt');
+assert.ok(tag(bernd,'2026-12-05').marker.includes('korrigiert'));
+assert.equal(tag(bernd,'2026-12-05').ist[0].kennz,'korrigiert');
+assert.equal(tag(bernd,'2026-11-10').ist[0].kennz,'sonder');assert.equal(tag(bernd,'2026-11-10').ist[0].titel,'Grünkohl kochen');
+const h=tag(bernd,'2026-12-05').hinweise;assert.equal(h.length,1);assert.equal(h[0].code,'abgelehnt');assert.equal(h[0].ist,'15:00–22:00');
+assert.ok(!JSON.stringify(T).includes('GEHEIM'),'keine Freitext-Gründe');assert.ok(!JSON.stringify(T).includes('zufrieden')&&!JSON.stringify(T).includes('Stimmung'),'keine Stimmung');
+assert.ok(!T.some(x=>x.work_date==='2026-12-02'&&x.person_id===anna&&x.ist.some(i=>i.von===8)),'keine Präsentationsbeispiele');
+// gleiche Summen wie der Kontoauszug
+for(const pid of [anna,bernd]){const sm=P.summary(P.buildRows(pid,'0000-01-01','9999-12-31'));const tt=T.filter(x=>x.person_id===pid);
+  assert.equal(tt.reduce((n,x)=>n+x.i_min,0),Math.round(sm.actual*60),'Ist wie Kontoauszug');assert.equal(tt.reduce((n,x)=>n+x.s_min,0),Math.round(sm.planned*60),'Soll wie Kontoauszug');}
+assert.ok(T.every(x=>/^[0-9a-f]{8}$/.test(x.checksum)));assert.equal(JSON.stringify(KP.tageRows()),JSON.stringify(T),'stabil');
+// Testpersonen und Externe fehlen
+const test=K.people.find(p=>p.personId===anna);test.testScenario=true;assert.ok(!KP.tageRows().some(x=>x.person_id===anna));delete test.testScenario;
+// Veröffentlichen V2: eigener Takt, Fehler stoppt V1 nicht und bleibt sichtbar
+const v1=[],v2=[];KP.state.lastSignature=null;KP.state.lastTageSignature=null;
+K.supabaseConnection={publishKonto:async x=>{v1.push(x);return {ok:true,geschrieben:x.rows.length,entfernt:0};},publishKontoTage:async x=>{v2.push(x);return {ok:true,geschrieben:x.rows.length,entfernt:0};}};
+res=await KP.publishNow();assert.equal(res.ok,true);assert.equal(v1.length,1);assert.equal(v2.length,1);assert.equal(res.tage.ok,true);assert.equal(v2[0].rows.length,T.length);
+assert.equal((await KP.publishNow()).reason,'unchanged');assert.equal(v2.length,1);
+K.wishes[0].end=19;res=await KP.publishNow();assert.equal(v1.length,1,'nur Wunsch geändert → V1 nicht neu');assert.equal(v2.length,2,'V2 neu');
+K.supabaseConnection.publishKontoTage=async()=>{throw new Error('Funktion fehlt');};K.wishes[0].end=20;
+res=await KP.publishNow();assert.equal(res.tage.ok,false);assert.match(KP.state.lastTageError,/Funktion fehlt/);assert.equal(KP.state.lastError,null);
+console.log('✓ Kontoauszug-Tage (V2): Wunsch/Soll/Ist/Buchungen/Hinweise/Marker wie im Kontoauszug, gleiche Summen, keine Gründe/Stimmung/Testpersonen, eigener Takt, Fehler sichtbar');
