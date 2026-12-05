@@ -125,7 +125,7 @@ const read=f=>readFile(path.join(root,f),'utf8');
 const [idx,sync,prov,menu,app]=await Promise.all(['index.html','src/core/auto-sync.js','src/adapters/supabase-provider.js','src/ui/register-actions.js','src/ui/app.js'].map(read));
 const release=JSON.parse(await read('release-version.json'));
 // Build 340: mindestens Build 339 (Teil-Übernahme) – spätere Builds ohne Änderung an diesen Dateien dürfen die Kennung behalten
-const tauschBuild=f=>Number((idx.match(new RegExp(f.replace(/[.]/g,'\\.')+'\\?v='+release.version.replace(/[.]/g,'\\.')+'-b(\\d+)'))||[])[1]);
+const tauschBuild=f=>{const a=`${f}?v=${release.version}-b`,k=idx.indexOf(a);return k<0?NaN:Number((idx.slice(k+a.length).match(/^\d+/)||[])[0]);};
 assert.ok(['src/core/club-dienst-tausch.js','src/ui/club-dienst-tausch-ui.js'].every(f=>tauschBuild(f)>=339&&tauschBuild(f)<=release.build),'Skripte mit Buildkennung ab 339 (nicht über dem zentralen Build) eingebunden');
 assert.ok(idx.indexOf('src/core/ist-rueckmeldung.js')<idx.indexOf('src/core/club-dienst-tausch.js'),'nach der Ist-Rückmeldung (gemeinsame Zeitrechnung)');
 assert.ok(/K\.clubDienstTausch\?\.poll\?\.\(\)/.test(sync),'Auto-Sync-Takt');
