@@ -1,3 +1,9 @@
+## Build 341 – Istzeit-Import verständlich prüfen
+
+- Sperrgründe und betroffene Personen stehen direkt vor der Übernahme, auch auf schmalen Bildschirmen.
+- Gesperrte Übernahme klar gekennzeichnet; fehlerfreie ausgewählte Zeilen lassen sich ausdrücklich separat auswählen. Keine automatische Änderung vorhandener Istzeiten.
+- Browserprüfung für Überschneidungen, Auswahl, unveränderte Zeiten und zentrale Speicherung.
+
 ## Build 340 RC – Kontoauszug für die Club App: Tageszeilen (KICC-F-115 / DP2-F-KONTO-02)
 
 Club App 4.12.0 (Hansi 05.12.2026: „In Club App bei Mein Stundenkonto muss ein Button Kontoauszug hin … wie in dp3“, Konzept KICC `docs/KONZEPT-CLUB-KONTOAUSZUG.md`).
