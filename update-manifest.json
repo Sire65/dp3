@@ -2,10 +2,11 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 339,
+  "build": 340,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b339",
+  "cacheName": "kc-dp-release-0.20.0-b340",
   "releaseNotes": [
+    "Build 340 RC: Kontoauszug in der Club App (KICC-F-115 / DP2-F-KONTO-02): DP2 veröffentlicht im Auto-Sync zusätzlich die Tageszeilen seines Kontoauszugs je Person (Wunsch, Soll, Ist geprüft, Ist aus Buchungen, Hinweise, Marker), nur bei Änderung. Der „🧾 Kontoauszug“ der Club App zeigt damit denselben Aufbau und dieselben Zahlen. Keine Gründe als Freitext, keine Stimmung. Keine Änderung an Planungsdaten.",
     "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
     "Build 336 RC: Tausch der Club App direkt in DP2 bestätigen oder ablehnen (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN): ✅ Bestätigen / ✖ Ablehnen im Dialog „🔁 Tauschbörse der Club App“; bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen. Neue Buildnummer, weil Build 335 und dieser Stand gleichzeitig veröffentlicht wurden.",
     "Build 335 RC: Tauschbörse der Club App im Dienstplan (KC-DP-CLUB-TAUSCH): bestätigte Übergaben schreibt DP2 im Auto-Sync selbst in den Sollplan (Dienst geht auf das übernehmende Mitglied, genau einmal je Angebot, Konflikte bleiben unverändert). Planer sehen unter Soll → Menü offene und übernommene Angebote. Bestätigt wird weiter in der Club App. Neu: Bestätigen und Ablehnen direkt im Dialog (KC-DP-CLUB-TAUSCH-ENTSCHEIDEN, kc_dp_dienst_tausch_entscheiden) – bestätigte Tausche stehen sofort im Sollplan, die Club App meldet es allen.",
@@ -166,8 +167,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-04T16:05:56.964Z",
-  "totalRuntimeBytes": 37404820,
+  "generatedAt": "2026-12-05T06:38:43.954Z",
+  "totalRuntimeBytes": 37410288,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -348,7 +349,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36227,
-      "sha256": "c54f20f2b81bf4709bfe852cba85d280fa4b38009756a619d37ce3255b63b48c",
+      "sha256": "206fbc43131fbf6ac216eb835b5b8f68b9cd3b2a325de9ee7b28a7cc495208ea",
       "runtime": true,
       "forceRefresh": true
     },
@@ -592,8 +593,8 @@
     {
       "path": "src/adapters/supabase-provider.js",
       "installPath": "src/adapters/supabase-provider.js",
-      "bytes": 35319,
-      "sha256": "a529a5b3f0507f0b3669ba49f32262215fbdbc9c1c12982d5cc690dcaa8c282a",
+      "bytes": 35777,
+      "sha256": "b270d1f34394c6dcb66521797d0b2e4312c24f85f54e5285ce41619ba435b146",
       "runtime": true
     },
     {
@@ -851,8 +852,8 @@
     {
       "path": "src/core/konto-publish.js",
       "installPath": "src/core/konto-publish.js",
-      "bytes": 5038,
-      "sha256": "1859d625ba3dfd57abf56c472d4c68e744ead0b5b8c6e22ef3982ba6c9e88f02",
+      "bytes": 9900,
+      "sha256": "d2b4eba410272c2a987e6015b89bbaa750362eddcca9a227e4f48618874de83c",
       "runtime": true
     },
     {
@@ -1761,8 +1762,8 @@
     {
       "path": "src/ui/person-account-print.js",
       "installPath": "src/ui/person-account-print.js",
-      "bytes": 34381,
-      "sha256": "f01b4933c02bf143a4bdc7effd5cb4a1fdc927f0b9977e186e81a8c824d6a75e",
+      "bytes": 34529,
+      "sha256": "1776dc0bc92060488bbe59c2aaae727ef524dc5f53a6a0a4f84e8bd37b403682",
       "runtime": true
     },
     {
