@@ -1,3 +1,9 @@
+## Build 342 – Bereitschaft im Anlegen-Dialog
+
+- Dienstklasse „☎ Bereitschaft“ bei neuen Einträgen: eigene Bereitschaft, keine Arbeitsstunden und keine Dienstbuchung für die Kasse. Person, Datum und Uhrzeiten bleiben im Dialog erhalten.
+- Eigene Rechteprüfung, Telefonnummer und Bereitschaftsprüfung; bestehende Dienste werden nicht in Bereitschaft umgewandelt.
+- Unvollständige Bereitschaftszeiten werden zurückgewiesen.
+
 ## Build 341 – Istzeit-Import verständlich prüfen
 
 - Sperrgründe und betroffene Personen stehen direkt vor der Übernahme, auch auf schmalen Bildschirmen.
