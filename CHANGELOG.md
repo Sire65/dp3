@@ -1,3 +1,7 @@
+## Build 343 – KC-DP-STANDBY-PDF
+
+Bereitschaften werden getrennt von Diensten über die bestehende Tagesveröffentlichung übertragen (KC_DP_STANDBY_V1). Keine Telefonnummern, keine Änderung an Bedarf oder Arbeitsstunden. Die Club-App benötigt den passenden Lesestand Server 4.25.0 für Gesamt- und Einzel-PDF. Eine leere Liste entfernt veraltete Bereitschaft.
+
 ## Build 342 – Bereitschaft im Anlegen-Dialog
 
 - Dienstklasse „☎ Bereitschaft“ bei neuen Einträgen: eigene Bereitschaft, keine Arbeitsstunden und keine Dienstbuchung für die Kasse. Person, Datum und Uhrzeiten bleiben im Dialog erhalten.
