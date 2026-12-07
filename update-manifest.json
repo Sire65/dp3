@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 341,
+  "build": 342,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b341",
+  "cacheName": "kc-dp-release-0.20.0-b342",
   "releaseNotes": [
     "Build 340 RC: Kontoauszug in der Club App (KICC-F-115 / DP2-F-KONTO-02): DP2 veröffentlicht im Auto-Sync zusätzlich die Tageszeilen seines Kontoauszugs je Person (Wunsch, Soll, Ist geprüft, Ist aus Buchungen, Hinweise, Marker), nur bei Änderung. Der „🧾 Kontoauszug“ der Club App zeigt damit denselben Aufbau und dieselben Zahlen. Keine Gründe als Freitext, keine Stimmung. Keine Änderung an Planungsdaten.",
     "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
@@ -167,8 +167,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-05T07:58:09.061Z",
-  "totalRuntimeBytes": 37411993,
+  "generatedAt": "2026-12-07T10:04:53.239Z",
+  "totalRuntimeBytes": 37413768,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -349,7 +349,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36227,
-      "sha256": "13ccf75b3fd06fe9e56f25080deb98ce621bea61e73ec731be06163dbf0c2930",
+      "sha256": "3620b7d6901e682ed5ac175391a78dc82deaf6e03836f469b30e4a75493cd54b",
       "runtime": true,
       "forceRefresh": true
     },
@@ -992,8 +992,8 @@
     {
       "path": "src/core/planning.js",
       "installPath": "src/core/planning.js",
-      "bytes": 15471,
-      "sha256": "651505062af66b69ebc763165717fb88ac71762ed14fe40c9de378a122e5704e",
+      "bytes": 15612,
+      "sha256": "3d4d5880226e8b3168d008a1ea2879c2f5e9ebeadeae7169fff89b8eceaeb685",
       "runtime": true
     },
     {
@@ -1209,8 +1209,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 272847,
-      "sha256": "334053f879c60409fc1279145d8ed97b8ab75ac01d121031adf004305653d1ba",
+      "bytes": 274481,
+      "sha256": "5240011a23a8da656f02ff9d35c025c24accec7d723025137d810acc245bb259",
       "runtime": true
     },
     {
