@@ -167,8 +167,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-07T11:50:14.265Z",
-  "totalRuntimeBytes": 37451008,
+  "generatedAt": "2026-12-07T11:54:33.338Z",
+  "totalRuntimeBytes": 37451048,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -1230,8 +1230,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 275006,
-      "sha256": "46767952bd124e7a519e22715207b86eed88112d89cf5b03378b9753b8fa9aa1",
+      "bytes": 275046,
+      "sha256": "0e030a9dc67f97d2c974578690d764f10aa5fac6d6236f560746eed890e8ee8f",
       "runtime": true
     },
     {
