@@ -6,7 +6,7 @@
     demand:[['demand-sync','↻ Wetter und Bühne aus PC Manager'],['demand-edit','✎ Grundbedarf bearbeiten'],['demand-copy','⧉ Bedarf auf anderen Tag kopieren'],['print','⎙ Drucken / PDF']],
     wish:[['wish-add','＋ Wunsch eintragen'],['wish-photo','📷 Planfoto einlesen'],['forms-center','▤ Formulare & Vorlagen'],['wish-template','⇩ Excel-Vorlage herunterladen'],['print','⎙ Drucken / PDF']],
     planned:[['plan-add','＋ Dienst anlegen'],['plan-check','✓ Plan prüfen'],['plan-quick','＋ Schnell einplanen'],['plan-publish','⇧ Sollplan veröffentlichen'],['club-tausch','🔁 Tauschbörse der Club App'],['special-events','★ Sondereinsätze'],['print','⎙ Drucken / PDF']],
-    actual:[['actual-import','⇩ Istzeiten importieren'],['hour-reports','★ Sonderstunden-Eingang'],['ist-rueckmeldung','✓ Ist-Rückmeldungen der Mitglieder'],['print','⎙ Drucken / PDF']],
+    actual:[['actual-import','⇩ Istzeiten-Eingang'],['hour-reports','★ Sonderstunden-Eingang'],['ist-rueckmeldung','✓ Ist-Rückmeldungen der Mitglieder'],['print','⎙ Drucken / PDF']],
     matrix:[['plan-check','✓ Besetzungslücken prüfen'],['copy','⧉ Ansicht kopieren'],['print','⎙ Drucken / PDF']],
     deviations:[['copy','⧉ Übersicht kopieren'],['print','⎙ Drucken / PDF']],
     fairness:[['fair-csv','⇩ CSV herunterladen'],['copy','⧉ Zusammenfassung kopieren'],['print','⎙ Drucken / PDF']]

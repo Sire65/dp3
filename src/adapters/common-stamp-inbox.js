@@ -29,9 +29,10 @@
   const pairs=await response.json();if(!Array.isArray(pairs))throw Error('Ungültige Antwort des Stempelbuchs.');
   return pairs.map(normalize).filter(row=>{
    const personId=K.timeclockImport?.normalizeRow?.(row)?.personId || row.personId;
-   return !K.actualShifts.some(a=>a.status!=='deleted' &&
-    (a.sourceRecordId===row.sourceRecordId || (a.personId===personId && ['timeclock','file_import'].includes(a.source))) &&
-    a.date===row.date&&a.start===row.start&&a.end===row.end&&Number(a.breakMinutes||0)===row.breakMinutes);
+   const signature=JSON.stringify([row.date,row.start??null,row.end??null,Number(row.breakMinutes||0)]);
+   return !K.actualShifts.some(a=>a.status!=='deleted' && a.personId===personId &&
+    (a.sourceRecordId===row.sourceRecordId || (a.stampMeta?.sourceRecordIds||[]).includes(row.sourceRecordId) || (a.personId===personId && ['timeclock','file_import'].includes(a.source))) &&
+    a.date===row.date&&((a.start===row.start&&a.end===row.end&&Number(a.breakMinutes||0)===row.breakMinutes)||(a.stampMeta?.importedSignatures?.[row.sourceRecordId]||a.stampMeta?.importedSignature)===signature));
   });
  }
  K.timeclockSupabase.pendingRows=async()=>{

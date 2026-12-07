@@ -14,7 +14,7 @@
  async function pendingRows(){
    const c=cfg(),base='?org_id=eq.'+enc(c.orgId)+'&project_id=eq.'+enc(c.projectId);
    const [actuals,receipts]=await Promise.all([rest('kc_dp_timeclock_actuals',base+'&event_id=eq.'+enc(eventId())+'&status=neq.voided&select=id,member_no,person_id,display_name,work_date,start_time,end_time,break_minutes,status,published_at&order=work_date.asc,start_time.asc'),rest('kc_dp_timeclock_receipts',base+'&select=source_actual_id')]);
-   const done=new Set((receipts||[]).map(x=>x.source_actual_id));return (actuals||[]).filter(x=>!done.has(x.id)).map(row);
+   const done=new Set((receipts||[]).map(x=>x.source_actual_id));return (actuals||[]).filter(x=>{if(!done.has(x.id))return true;const incoming=row(x),n=K.timeclockImport?.normalizeRow?.(incoming)||incoming,a=(K.actualShifts||[]).find(a=>a.status!=='deleted'&&(a.sourceRecordId===x.id||(a.stampMeta?.sourceRecordIds||[]).includes(x.id)));if(!a)return false;const sig=JSON.stringify([n.date,n.start??null,n.end??null,Number(n.breakMinutes||0)]),known=a.stampMeta?.importedSignatures?.[x.id]||a.stampMeta?.importedSignature;return a.personId!==n.personId||a.date!==n.date||(!(a.start===n.start&&a.end===n.end&&Number(a.breakMinutes||0)===Number(n.breakMinutes||0))&&known!==sig);}).map(row);
  }
  async function provider(req){
    if(req?.action==='pull'){const rows=await K.timeclockSupabase.pendingRows();return {rows,meta:{source:'supabase_pc_manager',eventId:eventId(),fetchedAt:new Date().toISOString()}}}
@@ -23,7 +23,7 @@
  }
  async function check({announce=true}={}){
    if(!K.auth?.has?.('roster.actual.import')||!K.supabaseConnection?.hasAccessToken?.())return {pending:0,available:false};
-   state.status='checking';try{const rows=await K.timeclockSupabase.pendingRows();state.pending=rows.length;state.lastCheckAt=new Date().toISOString();state.lastError=null;state.status='ready';const b=document.getElementById('actualImportBtn');if(b){b.textContent=rows.length?'⏱ Istzeiten ('+rows.length+')':'⏱ Istzeiten';b.title=rows.length?rows.length+' neue Istzeit(en) aus dem PC-Manager zur Prüfung':'Istzeiten / TimeClock importieren und prüfen';b.classList.toggle('notification',rows.length>0)}if(announce&&rows.length)window.dispatchEvent(new CustomEvent('kc-dp-timeclock-pending',{detail:{count:rows.length}}));return {pending:rows.length,available:true}}catch(e){state.status='error';state.lastError=e.message;return {pending:0,available:false,error:e.message}}
+   state.status='checking';try{const rows=await K.timeclockSupabase.pendingRows();state.pending=rows.length;state.lastCheckAt=new Date().toISOString();state.lastError=null;state.status='ready';const b=document.getElementById('actualImportBtn');if(K.actualInbox){K.actualInbox.observeClockRows(rows);}else if(b){b.textContent=rows.length?'⏱ Istzeiten ('+rows.length+')':'⏱ Istzeiten';b.title=rows.length?rows.length+' neue Istzeit(en) aus dem PC-Manager zur Prüfung':'Istzeiten / TimeClock importieren und prüfen';b.classList.toggle('notification',rows.length>0)}if(announce&&rows.length)window.dispatchEvent(new CustomEvent('kc-dp-timeclock-pending',{detail:{count:rows.length}}));return {pending:rows.length,available:true}}catch(e){state.status='error';state.lastError=e.message;return {pending:0,available:false,error:e.message}}
  }
  async function acknowledge(selected,result){
    const c=cfg(),ids=new Map((result?.results||[]).filter(x=>x.ok).map(x=>[x.sourceRecordId||x.row?.sourceRecordId||x.row?.source_record_id,x]));

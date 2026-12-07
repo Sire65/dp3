@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 343,
+  "build": 344,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b343",
+  "cacheName": "kc-dp-release-0.20.0-b344",
   "releaseNotes": [
     "Build 340 RC: Kontoauszug in der Club App (KICC-F-115 / DP2-F-KONTO-02): DP2 veröffentlicht im Auto-Sync zusätzlich die Tageszeilen seines Kontoauszugs je Person (Wunsch, Soll, Ist geprüft, Ist aus Buchungen, Hinweise, Marker), nur bei Änderung. Der „🧾 Kontoauszug“ der Club App zeigt damit denselben Aufbau und dieselben Zahlen. Keine Gründe als Freitext, keine Stimmung. Keine Änderung an Planungsdaten.",
     "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
@@ -167,8 +167,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-07T10:36:26.511Z",
-  "totalRuntimeBytes": 37414556,
+  "generatedAt": "2026-12-07T11:50:14.265Z",
+  "totalRuntimeBytes": 37451008,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -348,8 +348,8 @@
     {
       "path": "index.html",
       "installPath": "index.html",
-      "bytes": 36227,
-      "sha256": "fa5c85fec88cbe713b1b11b247b6ae95ae170a119a3df28cee62577f5b891bc9",
+      "bytes": 36430,
+      "sha256": "b8f415caadaefba17ed2c1b7d6a65c5b3963d3fb15514262f72783c22bf8cfe8",
       "runtime": true,
       "forceRefresh": true
     },
@@ -488,8 +488,8 @@
     {
       "path": "src/adapters/common-stamp-inbox.js",
       "installPath": "src/adapters/common-stamp-inbox.js",
-      "bytes": 2957,
-      "sha256": "4184e4db80b2a50af2711ade030eaac862f30e261d0b2ece9bb18695ee7503e4",
+      "bytes": 3259,
+      "sha256": "86a15313f5f1ee9cbbd81eb42307b4d31a93893e9c70d3c305f013a5589d95ad",
       "runtime": true
     },
     {
@@ -614,8 +614,8 @@
     {
       "path": "src/adapters/timeclock-supabase.js",
       "installPath": "src/adapters/timeclock-supabase.js",
-      "bytes": 4664,
-      "sha256": "be4fdf09ba9d4e9135b2412aa6be27c51872ee02f15c095464a1dffe5de1ed7e",
+      "bytes": 5291,
+      "sha256": "11e5b3523f12adfcaf3bac601448beda35c1d4622498f731ba1c3a18527c43f0",
       "runtime": true
     },
     {
@@ -633,10 +633,17 @@
       "runtime": true
     },
     {
+      "path": "src/core/actual-inbox.js",
+      "installPath": "src/core/actual-inbox.js",
+      "bytes": 17215,
+      "sha256": "e3640063f75b706d48d6da05637af79a9927c6eb44cfa1cd8fb48f2a58709362",
+      "runtime": true
+    },
+    {
       "path": "src/core/actual.js",
       "installPath": "src/core/actual.js",
-      "bytes": 22051,
-      "sha256": "b26bfbddc2534ae465101f1d2835e7a9287d652af1aab97f1aa5b6c30742bf8e",
+      "bytes": 22574,
+      "sha256": "59d7687fed34295b3276885548303382f85573933929438dc4b8957b5342258e",
       "runtime": true
     },
     {
@@ -1158,6 +1165,20 @@
       "runtime": true
     },
     {
+      "path": "src/ui/actual-inbox.css",
+      "installPath": "src/ui/actual-inbox.css",
+      "bytes": 3969,
+      "sha256": "2e2cf060adcc076b6f8798700c05ef01e9bb80f9bcb58deb031c33697e189830",
+      "runtime": true
+    },
+    {
+      "path": "src/ui/actual-inbox.js",
+      "installPath": "src/ui/actual-inbox.js",
+      "bytes": 13060,
+      "sha256": "15c6cec8d1e657811b6131f2f9c1658269731f99af14cb2c12e619380b4c9513",
+      "runtime": true
+    },
+    {
       "path": "src/ui/actual-reconciliation.css",
       "installPath": "src/ui/actual-reconciliation.css",
       "bytes": 6243,
@@ -1167,8 +1188,8 @@
     {
       "path": "src/ui/actual-reconciliation.js",
       "installPath": "src/ui/actual-reconciliation.js",
-      "bytes": 18115,
-      "sha256": "64ed1905326eba86a728850cd88201b0ca0e7030a5c4a3b816a0461f06b55e21",
+      "bytes": 18147,
+      "sha256": "896a4f91b6d7682f55e851f7f776c772c83b98c1261f9d2ad7e4b7f7249f3472",
       "runtime": true
     },
     {
@@ -1209,8 +1230,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 274481,
-      "sha256": "5240011a23a8da656f02ff9d35c025c24accec7d723025137d810acc245bb259",
+      "bytes": 275006,
+      "sha256": "46767952bd124e7a519e22715207b86eed88112d89cf5b03378b9753b8fa9aa1",
       "runtime": true
     },
     {
@@ -2000,8 +2021,8 @@
     {
       "path": "src/ui/register-actions.js",
       "installPath": "src/ui/register-actions.js",
-      "bytes": 5504,
-      "sha256": "e2be891661f5073668ed93485042a3cda111c08e0ad62f70bcec7178a7763ba1",
+      "bytes": 5500,
+      "sha256": "094f65718cc4563342e4e2e3cd060e9f56d821d6cd27b81208501b0d9d109f0c",
       "runtime": true
     },
     {
