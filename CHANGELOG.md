@@ -1,3 +1,11 @@
+## Build 344 – KC-DP-ACTUAL-INBOX
+
+- Gemeinsamer Istzeiten-Eingang: Kassen-/App-Stechuhr, manuelle Club-App-Rückmeldungen und Sonderstunden. Passende Buchungen gemeinsam übernehmen; offene Fälle bleiben unabhängig prüfbar.
+- Personenbezogene Karten mit Soll, bestätigtem Ist, vorhandener Buchung und sichtbaren Hinweisen; Zeitkorrektur mit Grund, Folgetag und Rechteprüfung, Für-später-Ansicht und Suche.
+- Quelle und gespeicherter Stand werden vor der Entscheidung erneut verglichen. Kein stilles Überschreiben, keine erfundenen Zeiten, keine Rundung, keine doppelte Buchung. Erfolg erst nach Supabase-Bestätigung; getrennte Behandlung ausstehender Quittierungen.
+- Bestätigte Rohmeldungen bleiben bei manueller Korrektur nachvollziehbar und werden erst bei einer echten Quelländerung erneut angeboten. Sonderstunden werden nicht automatisch normalen Standdiensten zugeordnet.
+- Definition of Done: Offline-Kernprüfung mit echten Ist-/Rückmeldungs-Cores und Browserprüfung des mobilen Ablaufs einschließlich Fehlern, Korrektur, Sammelübernahme und Speicherwiederholung. Bestehende Datei-/Expertenwege bleiben verfügbar.
+
 ## Build 343 – KC-DP-STANDBY-PDF
 
 Bereitschaften werden getrennt von Diensten über die bestehende Tagesveröffentlichung übertragen (KC_DP_STANDBY_V1). Keine Telefonnummern, keine Änderung an Bedarf oder Arbeitsstunden. Die Club-App benötigt den passenden Lesestand Server 4.25.0 für Gesamt- und Einzel-PDF. Eine leere Liste entfernt veraltete Bereitschaft.

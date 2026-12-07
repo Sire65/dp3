@@ -25,7 +25,8 @@
   }
 
   function plannedCandidates(actual){
-    return K.shifts.filter(s=>s.layer==='planned'&&plannedActive(s)&&sameDay(s,actual));
+    const special=!!actual.hourReportId||(K.isSpecialShift?K.isSpecialShift(actual):actual.zone==='special');
+    return K.shifts.filter(s=>s.layer==='planned'&&plannedActive(s)&&sameDay(s,actual)&&(!special||(K.isSpecialShift?K.isSpecialShift(s):s.zone==='special')));
   }
 
   function matchCandidate(actual){
@@ -55,6 +56,8 @@
   }
 
   function linkRecord(actual,{forceShiftId=null}={}){
+    if(actual.hourReportId&&!forceShiftId&&actual.matchMethod!=='manual'){actual.zone='special';actual.area='Z · '+(actual.specialEventTitle||'Sondereinsatz');const old=K.shifts.find(s=>s.id===actual.linkedShiftId);if(old&&!(K.isSpecialShift?K.isSpecialShift(old):old.zone==='special')){actual.linkedShiftId=null;actual.matchMethod=null;}}
+
     if(forceShiftId){actual.linkedShiftId=forceShiftId;actual.matchMethod='manual';}
     else if(!actual.linkedShiftId){const m=matchCandidate(actual);if(m.planned){actual.linkedShiftId=m.planned.id;actual.matchMethod=m.method;}else{actual.matchMethod=m.method;actual.matchCandidates=m.candidates||[];}}
     const planned=actual.linkedShiftId?K.shifts.find(s=>s.id===actual.linkedShiftId):null;
