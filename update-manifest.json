@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 344,
+  "build": 345,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b344",
+  "cacheName": "kc-dp-release-0.20.0-b345",
   "releaseNotes": [
     "Build 340 RC: Kontoauszug in der Club App (KICC-F-115 / DP2-F-KONTO-02): DP2 veröffentlicht im Auto-Sync zusätzlich die Tageszeilen seines Kontoauszugs je Person (Wunsch, Soll, Ist geprüft, Ist aus Buchungen, Hinweise, Marker), nur bei Änderung. Der „🧾 Kontoauszug“ der Club App zeigt damit denselben Aufbau und dieselben Zahlen. Keine Gründe als Freitext, keine Stimmung. Keine Änderung an Planungsdaten.",
     "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
@@ -167,8 +167,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-07T11:54:33.338Z",
-  "totalRuntimeBytes": 37451048,
+  "generatedAt": "2026-12-28T12:44:23.117Z",
+  "totalRuntimeBytes": 37451430,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -349,7 +349,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36430,
-      "sha256": "b8f415caadaefba17ed2c1b7d6a65c5b3963d3fb15514262f72783c22bf8cfe8",
+      "sha256": "d808dcfe6c77e23c7af58fe007cd52a61ab5b01e467f8e7c6cbb3f7b2edfcb4f",
       "runtime": true,
       "forceRefresh": true
     },
@@ -635,8 +635,8 @@
     {
       "path": "src/core/actual-inbox.js",
       "installPath": "src/core/actual-inbox.js",
-      "bytes": 17215,
-      "sha256": "e3640063f75b706d48d6da05637af79a9927c6eb44cfa1cd8fb48f2a58709362",
+      "bytes": 17375,
+      "sha256": "8e290a55e8b5f02517541b3d121c8342737d151e763269ecada44e29bbfc28ee",
       "runtime": true
     },
     {
@@ -838,8 +838,8 @@
     {
       "path": "src/core/ist-rueckmeldung.js",
       "installPath": "src/core/ist-rueckmeldung.js",
-      "bytes": 21254,
-      "sha256": "cbad98e5cb0d2278c90e0db32190edddb3b58725b91a7c22e3b30d3b35d8b83a",
+      "bytes": 21506,
+      "sha256": "ba0ab0f7e68bd34e5f96780062d841652a0a1d7463bf427b233fe6f167f90742",
       "runtime": true
     },
     {
@@ -1552,8 +1552,8 @@
     {
       "path": "src/ui/ist-rueckmeldung-ui.js",
       "installPath": "src/ui/ist-rueckmeldung-ui.js",
-      "bytes": 8953,
-      "sha256": "ee7671ac7fd9068a2a2714fdc49dd02adc24df51bf518e38f81b043d8dc61dbf",
+      "bytes": 8923,
+      "sha256": "8c8facb7ab6d8bda32fa8a8872aec7127a77325e56f5fa47ecd8921d52039fb8",
       "runtime": true
     },
     {
