@@ -1,3 +1,9 @@
+## Build 350 – Bestätigte Handy-Istzeiten im Balken erkennen
+
+- Übernommene Handy-Istzeiten zeigen am tatsächlichen Ist-Balken ihre Bestätigung. Quelle und Tooltip unterscheiden Planerbestätigung und automatische Handy-Übernahme; die bisherige falsche manuelle Herkunft entfällt.
+- Der Bestätigungsmarker erscheint nur für eine aktive zugeordnete Buchung der passenden Person, des Tages und der aktuellen Meldungsversion mit passenden oder ausdrücklich korrigierten Zeiten. Offene und widersprüchliche Meldungen bekommen keinen Marker.
+- Das Ergebnisfenster bietet den direkten Aufruf des betroffenen Istplan-Tages und markiert bei einer Person deren Zeile. Keine neuen Zeitwerte oder automatische Entscheidungen.
+
 ## Build 349 – Geschützte Ist-Korrekturen eindeutig prüfen
 
 - Eine offene Mitgliedsmeldung mit bereits zugehöriger Planer-Korrektur wird vor der Entscheidung als Konflikt gezeigt. Bloßes Bestätigen darf keine unveränderte Zeit als erfolgreich übernommen zählen.
