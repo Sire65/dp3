@@ -1,3 +1,9 @@
+## Build 348 – Eindeutiges Ergebnis nach Istzeiten-Übernahme
+
+- Eigenes Ergebnisfenster nach Einzel- und Sammelübernahme: Anzahl ausgewählt, übernommen und in Supabase bestätigt. Teilfehler und Speicherfehler erscheinen ausdrücklich ohne vollständige Erfolgsmeldung.
+- Die Meldung bleibt bis zum Schließen sichtbar; bei einer Person steht ihr Name dabei. Nach erfolgreicher Speicherwiederholung folgt ebenfalls eine Bestätigung.
+- Sammelübernahme und Zähler berücksichtigen die Suchauswahl. Wer nach einer Person sucht, übernimmt dadurch nur deren angezeigte passende Zeiten.
+
 ## Build 347 – Dauer neben den Uhrzeiten im Istzeiten-Eingang
 
 - Soll, gemeldetes Ist und vorhandene Istzeit zeigen direkt hinter der Zeitspanne die Dauer, etwa 09:00–12:00 · 3 Stunden oder 18:00–22:00 · 4 Stunden.
