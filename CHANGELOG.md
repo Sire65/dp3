@@ -1,3 +1,8 @@
+## Build 347 – Dauer neben den Uhrzeiten im Istzeiten-Eingang
+
+- Soll, gemeldetes Ist und vorhandene Istzeit zeigen direkt hinter der Zeitspanne die Dauer, etwa 09:00–12:00 · 3 Stunden oder 18:00–22:00 · 4 Stunden.
+- Bruchteile mit deutschem Dezimalkomma, einzelne Stunde und Folgetag werden korrekt angezeigt. Fehlende Endzeiten erhalten keine erfundene Dauer. Pausen stehen weiterhin getrennt; die Anzeige verändert keine Buchungen oder Stundenberechnung.
+
 ## Build 346 – Update-Dienst ohne Start-Download aktivieren
 
 - Der Service Worker wartet bei seiner Installation auch ohne vorhandenen Programmcache nicht mehr auf den vollständigen Programmdownload. Dadurch kann der Update-Dienst vor Ablauf der Aktivierungsfrist starten.
