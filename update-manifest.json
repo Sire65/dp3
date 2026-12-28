@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 348,
+  "build": 349,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b348",
+  "cacheName": "kc-dp-release-0.20.0-b349",
   "releaseNotes": [
     "Build 340 RC: Kontoauszug in der Club App (KICC-F-115 / DP2-F-KONTO-02): DP2 veröffentlicht im Auto-Sync zusätzlich die Tageszeilen seines Kontoauszugs je Person (Wunsch, Soll, Ist geprüft, Ist aus Buchungen, Hinweise, Marker), nur bei Änderung. Der „🧾 Kontoauszug“ der Club App zeigt damit denselben Aufbau und dieselben Zahlen. Keine Gründe als Freitext, keine Stimmung. Keine Änderung an Planungsdaten.",
     "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
@@ -167,8 +167,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-28T13:24:16.259Z",
-  "totalRuntimeBytes": 37454427,
+  "generatedAt": "2026-12-28T13:34:44.517Z",
+  "totalRuntimeBytes": 37454934,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -349,7 +349,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36430,
-      "sha256": "287a921672c11b07359650785a109af92040b31f0e2c3f6c3f7f89839f9678fe",
+      "sha256": "a337aaf51e02dc7c5f7fd7943854d493977c8510a2a2a86cc300db1e0c1585f9",
       "runtime": true,
       "forceRefresh": true
     },
@@ -635,8 +635,8 @@
     {
       "path": "src/core/actual-inbox.js",
       "installPath": "src/core/actual-inbox.js",
-      "bytes": 17547,
-      "sha256": "33e5bd81ab0fbcd5e5aa50d9fccb046683bf5c57d419cbab3e5fdf562a597951",
+      "bytes": 18054,
+      "sha256": "41ae3c8fcf08c5a1005afbd2631f233ec0b438567d71943a37eee39bffd6c141",
       "runtime": true
     },
     {
