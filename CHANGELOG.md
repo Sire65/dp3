@@ -1,3 +1,9 @@
+## Build 349 – Geschützte Ist-Korrekturen eindeutig prüfen
+
+- Eine offene Mitgliedsmeldung mit bereits zugehöriger Planer-Korrektur wird vor der Entscheidung als Konflikt gezeigt. Bloßes Bestätigen darf keine unveränderte Zeit als erfolgreich übernommen zählen.
+- Bereits bestätigte und gebuchte Meldungen bleiben erledigt, auch nach erneutem Laden; echte neue Änderungen werden wieder geprüft. Abweichende geschützte Zeiten werden nur ausdrücklich mit Grund korrigiert.
+- Regression: bestätigte Meldung nach erneuter Wiederherstellung, neue Quellversion, geschützte Korrektur bei offener Meldung und ausdrückliche Korrektur ohne zweite Buchung.
+
 ## Build 348 – Eindeutiges Ergebnis nach Istzeiten-Übernahme
 
 - Eigenes Ergebnisfenster nach Einzel- und Sammelübernahme: Anzahl ausgewählt, übernommen und in Supabase bestätigt. Teilfehler und Speicherfehler erscheinen ausdrücklich ohne vollständige Erfolgsmeldung.
