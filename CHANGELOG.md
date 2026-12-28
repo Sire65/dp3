@@ -1,3 +1,9 @@
+## Build 351 – Fehlende Angaben sofort erkennen
+
+- Gemeinsame Hinweise für Pflichtfelder in Formularen und Eingabedialogen: am Feld, in einer Zusammenfassung vor den Aktionen und mit optisch gesperrter Speichertaste. Abbrechen und Schließen bleiben möglich.
+- Istzeitkorrektur verlangt den Grund erst bei einer tatsächlichen Änderung. Weitere Regeln betreffen Ausfall, Bereitschaftsaktivierung, Veröffentlichung, Ist-Abschluss/Wiederöffnung, Wunsch/Dienst/Bereitschaft, Regeln, Tagesdaten und Dokumentzeiträume. Dynamische Formulare einschließlich Sondereinsätzen werden mitgeprüft.
+- Optionale und ausgeblendete Felder bleiben optional; eigene Fachprüfungen, Berechtigungs- und Wartesperren werden beibehalten. Kein Ändern von Eingabewerten, keine Speicherung oder Protokollierung durch die Hinweisfunktion.
+
 ## Build 350 – Bestätigte Handy-Istzeiten im Balken erkennen
 
 - Übernommene Handy-Istzeiten zeigen am tatsächlichen Ist-Balken ihre Bestätigung. Quelle und Tooltip unterscheiden Planerbestätigung und automatische Handy-Übernahme; die bisherige falsche manuelle Herkunft entfällt.
