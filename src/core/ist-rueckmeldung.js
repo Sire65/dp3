@@ -96,6 +96,9 @@
       shift&&a.linkedShiftId===shift.id||(!a.linkedShiftId||!shift||a.linkedShiftId===shift.id)&&Number.isFinite(from)&&Number.isFinite(to)&&Math.max(Number(a.start),from)<Math.min(Number(a.end),to)))||null;
   }
   const counts=r=>['passt','geaendert','korrektur'].includes(r.ergebnis)&&COUNTED.includes(r.planerStatus);
+  // Club-App answers may retain "offen". Only answered rows are decision-ready;
+  // an unanswered request must never become an actual booking.
+  const needsDecision=r=>!!r&&['passt','geaendert','korrektur','nicht_da'].includes(r.ergebnis)&&['offen','zu_bestaetigen'].includes(r.planerStatus);
 
   // Anzeigezustand einer Rückmeldung (Kontoauszug, Planer-Liste, Ist-Abgleich).
   function stateOf(r){
@@ -193,7 +196,7 @@
   async function decide(id,{status,reason=''}={}){
     K.auth?.require?.('roster.actual.import','Sie dürfen Ist-Rückmeldungen nicht entscheiden.');
     const r=byId(id);if(!r)throw new Error('Rückmeldung nicht gefunden.');
-    if(r.planerStatus!=='zu_bestaetigen')throw new Error('Diese Rückmeldung ist bereits entschieden oder braucht keine Bestätigung.');
+    if(!needsDecision(r))throw new Error('Diese Rückmeldung ist bereits entschieden oder enthält noch keine bestätigbare Antwort.');
     if(!['bestaetigt','abgelehnt'].includes(status))throw new Error('Bitte bestätigen oder ablehnen.');
     if(status==='abgelehnt'&&!String(reason).trim())throw new Error('Für eine Ablehnung ist ein Grund erforderlich.');
     if(status==='bestaetigt'){const blocking=warnings(id).filter(w=>w.level==='error');if(blocking.length)throw new Error(blocking.map(w=>w.text).join(' '));}
@@ -211,10 +214,10 @@
   }
 
   function list({filter='zu_bestaetigen'}={}){
-    const rows=K.istRueckmeldungen.filter(r=>filter==='alle'||(filter==='keine_antwort'?r.ergebnis==null&&!otherBooking(r):filter==='zu_bestaetigen'?r.planerStatus==='zu_bestaetigen':filter==='erledigt'?r.ergebnis!=null&&r.planerStatus!=='zu_bestaetigen':true));
+    const rows=K.istRueckmeldungen.filter(r=>filter==='alle'||(filter==='keine_antwort'?r.ergebnis==null&&!otherBooking(r):filter==='zu_bestaetigen'?needsDecision(r):filter==='erledigt'?r.ergebnis!=null&&!needsDecision(r):true));
     return rows.sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.sollStart)-Number(b.sollStart)||String(K.person?.(a.personId)?.name||a.personId).localeCompare(String(K.person?.(b.personId)?.name||b.personId),'de'));
   }
-  function counts_(){return {zu_bestaetigen:K.istRueckmeldungen.filter(r=>r.planerStatus==='zu_bestaetigen').length,keine_antwort:K.istRueckmeldungen.filter(r=>r.ergebnis==null&&!otherBooking(r)).length,alle:K.istRueckmeldungen.length};}
+  function counts_(){return {zu_bestaetigen:K.istRueckmeldungen.filter(needsDecision).length,keine_antwort:K.istRueckmeldungen.filter(r=>r.ergebnis==null&&!otherBooking(r)).length,alle:K.istRueckmeldungen.length};}
   function forPersonDate(personId,date){return K.istRueckmeldungen.filter(r=>r.personId===personId&&r.date===date).map(stateOf);}
   // Solldienste, die nach bestätigtem „nicht da“ als abwesend gelten (keine fehlende Buchung).
   function absentShift(s){if(!s)return false;return K.istRueckmeldungen.some(r=>r.ergebnis==='nicht_da'&&COUNTED.includes(r.planerStatus)&&shiftFor(r)?.id===s.id);}
@@ -238,5 +241,5 @@
   const listeners=new Set();
   function notify(){listeners.forEach(fn=>{try{fn()}catch(_){}});}
 
-  K.istRueckmeldung={VERSION,SELF_SOURCES:SELF,fromRemote,hoursOn,merge,pull,poll,apply,applyOne,times,deltaMinutes,shiftFor,stateOf,warnings,canDecide,decide,list,counts:counts_,forPersonDate,absentShift,stimmung,FACES,stateForShift,restore,snapshot,fmt,span,onChange:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}};
+  K.istRueckmeldung={VERSION,SELF_SOURCES:SELF,fromRemote,hoursOn,merge,pull,poll,apply,applyOne,times,deltaMinutes,shiftFor,stateOf,warnings,canDecide,needsDecision,decide,list,counts:counts_,forPersonDate,absentShift,stimmung,FACES,stateForShift,restore,snapshot,fmt,span,onChange:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}};
 })();

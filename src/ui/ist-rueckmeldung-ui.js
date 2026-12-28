@@ -19,7 +19,7 @@
   const sign=n=>`${n>0?'+':''}${n} Min.`;
 
   function rowHtml(r){
-    const c=core(),st=c.stateOf(r),d=c.deltaMinutes(r),w=r.planerStatus==='zu_bestaetigen'?c.warnings(r.id):[],open=r.planerStatus==='zu_bestaetigen'&&c.canDecide();
+    const c=core(),st=c.stateOf(r),d=c.deltaMinutes(r),w=c.needsDecision(r)?c.warnings(r.id):[],open=c.needsDecision(r)&&c.canDecide();
     const ist=r.ergebnis==null?'keine Antwort':r.ergebnis==='nicht_da'?'nicht da':st.ist;
     return `<li class="hr-person" data-ir="${esc(r.id)}"><div><b>${esc(name(r.personId))}</b><small>${esc(fmtDate(r.date))}${r.bereich?' · '+esc(r.bereich):''}</small>`+
       `<small>Soll ${esc(st.soll)}${r.sollPause?` · Pause ${r.sollPause} Min.`:''} → Ist ${esc(ist)}${r.ergebnis&&r.ergebnis!=='passt'&&r.pauseMin!=null?` · Pause ${r.pauseMin} Min.`:''}</small>`+

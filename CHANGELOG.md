@@ -1,3 +1,10 @@
+## Build 345 – Beantwortete offene Ist-Rückmeldungen bestätigen
+
+- Club-App-Antworten mit Status „offen“ sind einzeln bestätigbar, einschließlich korrigierter Zeiten. Unbeantwortete Anfragen bleiben gesperrt; keine automatische Freigabe.
+- Gemeinsamer Eingang und bisherige Rückmeldungsliste verwenden dieselbe Entscheidungsprüfung. Fehler nennen Person, Datum und Status.
+- Serverkorrektur in supabase/fixes/dp_answered_open_replies.sql: vorhandene RPC akzeptiert beantwortete offene Zeilen bei unveränderter Anmeldung, Organisations- und Rollenprüfung. Keine bestehende Meldung oder Zeit wird durch das Update geändert.
+- Regression: offene Antworten, Korrektur bestehender Buchung, unbeantwortete Anfrage, fehlendes Korrekturrecht und mobiler Übernahmebutton.
+
 ## Build 344 – KC-DP-ACTUAL-INBOX
 
 - Gemeinsamer Istzeiten-Eingang: Kassen-/App-Stechuhr, manuelle Club-App-Rückmeldungen und Sonderstunden. Passende Buchungen gemeinsam übernehmen; offene Fälle bleiben unabhängig prüfbar.
