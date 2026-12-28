@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 345,
+  "build": 346,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b345",
+  "cacheName": "kc-dp-release-0.20.0-b346",
   "releaseNotes": [
     "Build 340 RC: Kontoauszug in der Club App (KICC-F-115 / DP2-F-KONTO-02): DP2 veröffentlicht im Auto-Sync zusätzlich die Tageszeilen seines Kontoauszugs je Person (Wunsch, Soll, Ist geprüft, Ist aus Buchungen, Hinweise, Marker), nur bei Änderung. Der „🧾 Kontoauszug“ der Club App zeigt damit denselben Aufbau und dieselben Zahlen. Keine Gründe als Freitext, keine Stimmung. Keine Änderung an Planungsdaten.",
     "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
@@ -167,7 +167,7 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-28T12:44:23.117Z",
+  "generatedAt": "2026-12-28T13:01:42.413Z",
   "totalRuntimeBytes": 37451430,
   "files": [
     {
@@ -349,7 +349,7 @@
       "path": "index.html",
       "installPath": "index.html",
       "bytes": 36430,
-      "sha256": "d808dcfe6c77e23c7af58fe007cd52a61ab5b01e467f8e7c6cbb3f7b2edfcb4f",
+      "sha256": "b61283ea92188bd1b00e34932f4575b8bff334bdcb3745bfffc9f34b1366bfbb",
       "runtime": true,
       "forceRefresh": true
     },

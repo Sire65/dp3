@@ -1,3 +1,9 @@
+## Build 346 – Update-Dienst ohne Start-Download aktivieren
+
+- Der Service Worker wartet bei seiner Installation auch ohne vorhandenen Programmcache nicht mehr auf den vollständigen Programmdownload. Dadurch kann der Update-Dienst vor Ablauf der Aktivierungsfrist starten.
+- Prüfung und atomare Aktivierung des bereitgestellten Releases bleiben bestehen. Keine Browserdaten, Sitzungen oder Planungsdaten werden gelöscht.
+- Regression: Erstinstallation ohne Metadaten und Upgrade mit vorhandenem Release aktivieren ohne Netz- oder Cachezugriff; bestehende Update-Reparatur mit anschließender Programmöffnung bleibt geprüft.
+
 ## Build 345 – Beantwortete offene Ist-Rückmeldungen bestätigen
 
 - Club-App-Antworten mit Status „offen“ sind einzeln bestätigbar, einschließlich korrigierter Zeiten. Unbeantwortete Anfragen bleiben gesperrt; keine automatische Freigabe.
