@@ -117,6 +117,16 @@
   }
 
   function canApply(){return K.auth?.has?K.auth.has('roster.actual.import'):true;}
+  function confirmationForActual(a){
+    if(inactive(a)||!a.istRueckmeldungId)return null;
+    const r=byId(a.istRueckmeldungId),t=r&&times(r);
+    if(!r||!t||!Number.isFinite(t.start)||!Number.isFinite(t.end)||t.end<=t.start||!COUNTED.includes(r.planerStatus)||r.personId!==a.personId||r.date!==a.date||Number(a.istRueckmeldungVersion)!==Number(r.version))return null;
+    const same=Math.abs(Number(a.start)-t.start)<1e-7&&Math.abs(Number(a.end)-t.end)<1e-7&&Number(a.breakMinutes||0)===Number(t.breakMinutes||0);
+    const explicit=a.inboxReportSignature===JSON.stringify([r.id,r.version,r.ergebnis,t]);
+    if(!same&&!explicit)return null;
+    if(explicit&&!same)return {text:'✓ Korrektur bestätigt',label:'Istzeit vom Planer ausdrücklich korrigiert und bestätigt; ursprüngliche Handy-Meldung bleibt erhalten'};
+    return r.planerStatus==='bestaetigt'?{text:'✓ bestätigt',label:'Handy-Rückmeldung vom Planer bestätigt und als Istzeit übernommen'}:{text:r.ergebnis==='passt'?'✓ Handy bestätigt':'✓ Handy übernommen',label:'Handy-Rückmeldung automatisch als Istzeit übernommen'};
+  }
   function retire(a,reason){
     const before=clone(a);a.status='deleted';a.deletedAt=new Date().toISOString();a.deletedBy=self();a.supersededReason=reason;a.version=Number(a.version||0)+1;a.updatedAt=a.deletedAt;
     K.recordAudit?.('actual.self_report.retire',{entity:'actual_shift',entityId:a.id,before,after:clone(a),reason});
@@ -241,5 +251,5 @@
   const listeners=new Set();
   function notify(){listeners.forEach(fn=>{try{fn()}catch(_){}});}
 
-  K.istRueckmeldung={VERSION,SELF_SOURCES:SELF,fromRemote,hoursOn,merge,pull,poll,apply,applyOne,times,deltaMinutes,shiftFor,stateOf,warnings,canDecide,needsDecision,decide,list,counts:counts_,forPersonDate,absentShift,stimmung,FACES,stateForShift,restore,snapshot,fmt,span,onChange:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}};
+  K.istRueckmeldung={VERSION,SELF_SOURCES:SELF,fromRemote,hoursOn,merge,pull,poll,apply,applyOne,times,deltaMinutes,shiftFor,stateOf,confirmationForActual,warnings,canDecide,needsDecision,decide,list,counts:counts_,forPersonDate,absentShift,stimmung,FACES,stateForShift,restore,snapshot,fmt,span,onChange:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}};
 })();
