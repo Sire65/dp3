@@ -1,3 +1,10 @@
+## Build 354 – Abrechnung mit einem Ablauf vorbereiten
+
+- „Abrechnung vorbereiten“ holt die Eingänge, übernimmt passende Zeiten in der aktuellen Suchauswahl, entfernt eindeutige Dubletten aus dem offenen Eingang und aktualisiert den Club-Kontoauszug. Ergebnis mit übernommenen Zeiten, bereinigten Dubletten und verbleibenden Prüffällen.
+- Für genau eine geprüfte Person können alte Restmeldungen gemeinsam abgeschlossen werden; ein letzter Vergleich zeigt alle beibehaltenen Zeiten. Vor dem zentralen Abschluss werden alle Quellfassungen und Istzeiten nochmals geprüft.
+- Gleiche eingegangene Zeiten derselben Person werden als ein Fall mit mehreren Quellen gezeigt und nur einmal gebucht. Eigene Ansichten für offene Prüffälle, Dubletten und Erledigtes; zentral gespeicherte Bereinigung bleibt nach erneutem Laden erhalten.
+- Abweichende, unvollständige oder zwischenzeitlich geänderte Meldungen bleiben zur Prüfung. Stundenbuchungen werden durch die Dublettenbereinigung nicht gelöscht oder geändert; Originalmeldungen bleiben zur Nachvollziehbarkeit erhalten.
+
 ## Build 353 – Geklärte Meldungen verlassen den Istzeiten-Eingang
 
 - Eine Sondermeldung für dieselbe Person, denselben Tag und dieselben bereits gebuchten Zeiten zählt nicht erneut als offen und erzeugt keine zweite Buchung.
