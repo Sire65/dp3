@@ -1,3 +1,9 @@
+## Build 353 – Geklärte Meldungen verlassen den Istzeiten-Eingang
+
+- Eine Sondermeldung für dieselbe Person, denselben Tag und dieselben bereits gebuchten Zeiten zählt nicht erneut als offen und erzeugt keine zweite Buchung.
+- Alte abweichende oder unvollständige Meldungen können nach sichtbarem Vergleich mit „Gespeicherte Zeit gilt · Meldung erledigen“ abgeschlossen werden. Die Entscheidung wird zentral gespeichert; Originalmeldungen und Istzeiten bleiben erhalten.
+- Ändert sich die Quellmeldung oder die zugrunde liegende Istzeit, erscheint die Meldung erneut zur Prüfung. Veraltete Vorschau, fehlende Rechte und Speicherkonflikte sperren den Abschluss; Offline-Speicherung wird nicht als zentral bestätigt ausgegeben.
+
 ## Build 352 – Bestätigte Istzeiten im Club-Kontoauszug
 
 - Nach zentral bestätigter Istzeit-Übernahme aktualisiert DP2 den Club-Kontoauszug direkt, unabhängig vom automatischen Sync-Takt. Speicherung und Veröffentlichung bleiben getrennt: eine fehlgeschlagene Veröffentlichung nimmt keine Bestätigung zurück und erzeugt keine zweite Buchung.
