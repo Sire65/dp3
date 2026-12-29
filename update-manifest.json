@@ -2,9 +2,9 @@
   "schema": "KC_DP_UPDATE_MANIFEST_V1",
   "app": "KC DP2",
   "version": "0.20.0",
-  "build": 350,
+  "build": 351,
   "stage": "RC",
-  "cacheName": "kc-dp-release-0.20.0-b350",
+  "cacheName": "kc-dp-release-0.20.0-b351",
   "releaseNotes": [
     "Build 340 RC: Kontoauszug in der Club App (KICC-F-115 / DP2-F-KONTO-02): DP2 veröffentlicht im Auto-Sync zusätzlich die Tageszeilen seines Kontoauszugs je Person (Wunsch, Soll, Ist geprüft, Ist aus Buchungen, Hinweise, Marker), nur bei Änderung. Der „🧾 Kontoauszug“ der Club App zeigt damit denselben Aufbau und dieselben Zahlen. Keine Gründe als Freitext, keine Stimmung. Keine Änderung an Planungsdaten.",
     "Build 339 RC: Teil-Übernahme aus der Tauschbörse der Club App (KC-DP-CLUB-TAUSCH-TEIL): Übernimmt jemand nur einen Teil eines Dienstes, teilt DP2 den Dienst nach der Bestätigung – das übernommene Stück bekommt das übernehmende Mitglied, der Rest bleibt beim Abgeber. In der Tauschbörse steht „✂️ Teil“.",
@@ -167,8 +167,8 @@
     "Reproduzierbare Release- und Integritätsprüfung ergänzt",
     "Pastellfarbene Start-/Zielzeilen beim Markieren und Verschieben von Dienstbalken"
   ],
-  "generatedAt": "2026-12-28T13:49:00.350Z",
-  "totalRuntimeBytes": 37457065,
+  "generatedAt": "2026-12-29T09:35:30.941Z",
+  "totalRuntimeBytes": 37471816,
   "files": [
     {
       "path": "assets/kc-app-icon.svg",
@@ -348,8 +348,8 @@
     {
       "path": "index.html",
       "installPath": "index.html",
-      "bytes": 36430,
-      "sha256": "64915ef5282208a1acddef669b6d0c88dd08eab772b773b4630efd108b3f8e27",
+      "bytes": 36567,
+      "sha256": "9e62f6f5c04e43b662e151e06fd9d5dba6505b5881bd2c115ef20e8efc2f4ca7",
       "runtime": true,
       "forceRefresh": true
     },
@@ -1230,8 +1230,8 @@
     {
       "path": "src/ui/app.js",
       "installPath": "src/ui/app.js",
-      "bytes": 275598,
-      "sha256": "80675f78e1e38abc7cd9e97d4ad8e0ff99eadf73acb90492d5a5775934898e00",
+      "bytes": 276712,
+      "sha256": "bd75eee9eb6bd798d93a8d1d28d957ed1456603f94fe824a2902bb7ea5a1e624",
       "runtime": true
     },
     {
@@ -1377,8 +1377,8 @@
     {
       "path": "src/ui/deviations-view.js",
       "installPath": "src/ui/deviations-view.js",
-      "bytes": 10948,
-      "sha256": "94e0070efd67896f8ef1b582c5cbd5d2a5082bf1b250b80cbba5e35682955bfa",
+      "bytes": 11006,
+      "sha256": "ea4d625fb808d69d5dba6ea350059064c5a46685f08b4c9176b86703d4218e12",
       "runtime": true
     },
     {
@@ -1456,6 +1456,20 @@
       "installPath": "src/ui/fold-sections.js",
       "bytes": 4424,
       "sha256": "aca750f7ce3127a83a456d6395e2ce9ffa486beec7b4867cacdd91830d8c4670",
+      "runtime": true
+    },
+    {
+      "path": "src/ui/form-guidance.css",
+      "installPath": "src/ui/form-guidance.css",
+      "bytes": 750,
+      "sha256": "ae2e3aa15b449b43f84b1ed841df50600999fbb4bc5ca45d0164ceb2f3e0c6d9",
+      "runtime": true
+    },
+    {
+      "path": "src/ui/form-guidance.js",
+      "installPath": "src/ui/form-guidance.js",
+      "bytes": 12692,
+      "sha256": "39365cb7cced1f30133745b88562eaaf7b2bbdb507ec8cd61f28e7f71e400e59",
       "runtime": true
     },
     {
