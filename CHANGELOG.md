@@ -1,5 +1,7 @@
 ## Build 351 – Fehlende Angaben sofort erkennen
 
+- Istzeitkorrektur mit auswählbaren Begründungen: Stundenzettel, Gespräch, Auf-/Abrunden, erneute Prüfung oder versehentliche Falscheingabe. Eigene Ergänzungen bleiben möglich und werden beim Auswählen nicht gelöscht.
+
 - Gemeinsame Hinweise für Pflichtfelder in Formularen und Eingabedialogen: am Feld, in einer Zusammenfassung vor den Aktionen und mit optisch gesperrter Speichertaste. Abbrechen und Schließen bleiben möglich.
 - Istzeitkorrektur verlangt den Grund erst bei einer tatsächlichen Änderung. Weitere Regeln betreffen Ausfall, Bereitschaftsaktivierung, Veröffentlichung, Ist-Abschluss/Wiederöffnung, Wunsch/Dienst/Bereitschaft, Regeln, Tagesdaten und Dokumentzeiträume. Dynamische Formulare einschließlich Sondereinsätzen werden mitgeprüft.
 - Optionale und ausgeblendete Felder bleiben optional; eigene Fachprüfungen, Berechtigungs- und Wartesperren werden beibehalten. Kein Ändern von Eingabewerten, keine Speicherung oder Protokollierung durch die Hinweisfunktion.
