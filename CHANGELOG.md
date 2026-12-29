@@ -1,3 +1,10 @@
+## Build 355 – Fehlende Gehen-Buchung ist nicht Mitternacht
+
+- Fehlende oder leere Rohbuchungszeiten bleiben im Club-Kontoauszug leer statt als 00:00 Uhr übertragen zu werden. Im DP2-Ausdruck steht ausdrücklich „Kommen fehlt“ beziehungsweise „Gehen fehlt“. Tatsächlich eingetragene Mitternacht bleibt gültig.
+- Vom Planer bestätigte Arbeitszeiten und deren Stunden bleiben unverändert. Unvollständige Rohbuchungen ergeben keine erfundenen Arbeitsstunden.
+- Bereits erledigte und identische Sondermeldungen erscheinen nicht erneut als unbestätigt im Kontoauszug. Neue oder geänderte Meldungen bleiben sichtbar; die gespeicherten Prüfentscheidungen des Istzeiten-Eingangs gelten auch für den Ausdruck und die Veröffentlichung.
+- Regressionstests für fehlende, leere und echte Null-Uhr-Zeiten, unveränderte Iststunden und erledigte gegenüber neuen Meldungen.
+
 ## Build 354 – Abrechnung mit einem Ablauf vorbereiten
 
 - „Abrechnung vorbereiten“ holt die Eingänge, übernimmt passende Zeiten in der aktuellen Suchauswahl, entfernt eindeutige Dubletten aus dem offenen Eingang und aktualisiert den Club-Kontoauszug. Ergebnis mit übernommenen Zeiten, bereinigten Dubletten und verbleibenden Prüffällen.

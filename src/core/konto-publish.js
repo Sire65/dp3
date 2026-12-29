@@ -35,7 +35,7 @@ function rows(){
   const out=[];
   for(const a of K.actualShifts||[]){
     if(!a?.id||!a.personId||!/^\d{4}-\d{2}-\d{2}$/.test(String(a.date||''))||!P.active(a))continue;
-    const art=artOf(a),start=Number(a.start),end=Number(a.end);
+    const art=artOf(a),start=hm(a.start),end=hm(a.end);
     const row={entry_key:String(a.id).slice(0,120),person_id:String(a.personId).slice(0,80),work_date:a.date,
       start_h:Number.isFinite(start)?round2(start):null,end_h:Number.isFinite(end)?round2(end):null,break_minutes:Math.max(0,Math.round(P.breakMinutes?P.breakMinutes(a):Number(a.breakMinutes||0))),
       minutes:Math.max(0,Math.round(P.counted(a)*60)),art,anlass:anlassOf(a,art),taetigkeit:text(art==='stand'?a.area:(K.hourReportsCore?.activityLabel?.(a.taetigkeit)||a.taetigkeit),40),
@@ -49,7 +49,7 @@ function rows(){
 const signature=list=>hash(list.map(r=>(r.entry_key||r.person_id+'@'+r.work_date)+':'+r.checksum).join('|'));
 
 // ---------- V2: Tageszeilen des Kontoauszugs (KICC-F-115) ----------
-const hm=v=>Number.isFinite(Number(v))?round2(Number(v)):null;
+const hm=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))?round2(Number(v)):null;
 const mins=h=>Math.max(0,Math.round(Number(h||0)*60));
 const HINWEIS_CODES=new Set(['wartet','nicht_da','abgelehnt','keine_antwort','ueberlagert','korrektur_offen','nicht_gebucht']);
 function istKennz(P,x){

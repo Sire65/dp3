@@ -96,3 +96,34 @@ K.wishes[0].end=19;res=await KP.publishNow();assert.equal(v1.length,1,'nur Wunsc
 K.supabaseConnection.publishKontoTage=async()=>{throw new Error('Funktion fehlt');};K.wishes[0].end=20;
 res=await KP.publishNow();assert.equal(res.tage.ok,false);assert.match(KP.state.lastTageError,/Funktion fehlt/);assert.equal(KP.state.lastError,null);
 console.log('✓ Kontoauszug-Tage (V2): Wunsch/Soll/Ist/Buchungen/Hinweise/Marker wie im Kontoauszug, gleiche Summen, keine Gründe/Stimmung/Testpersonen, eigener Takt, Fehler sichtbar');
+
+// Missing raw endpoints are not midnight; confirmed working hours remain authoritative.
+K.actualShifts=[{id:'A-MISSING',personId:anna,date:'2030-12-11',start:17,end:23,status:'recorded',source:'manual_correction',original:{start:17,end:null,source:'timeclock'}},
+{id:'A-OTHER',personId:anna,date:'2030-12-13',start:15,end:20,status:'recorded',source:'manual_correction',original:{start:15.17,source:'timeclock'}}];
+K.wishes=[];K.shifts=[];K.istRueckmeldung={forPersonDate:()=>[]};
+K.hourReports=[{id:'HR-DUP',personId:anna,date:'2030-12-11',start:17,end:23,status:'gemeldet'},
+{id:'HR-REVIEWED',personId:anna,date:'2030-12-13',start:15,end:21,status:'gemeldet'},
+{id:'HR-NEW',personId:anna,date:'2030-12-13',start:15,end:22,status:'gemeldet'}];
+K.actualInbox={classify:()=>[{type:'hours',row:K.hourReports[1],done:true,resolved:true}]};
+let missing=KP.tageRows().filter(x=>x.person_id===anna&&x.work_date.startsWith('2030'));
+assert.equal(missing.length,2);
+assert.equal(missing[0].buchungen[0].bis,null,'missing end remains null in publication');
+assert.equal(missing[1].buchungen[0].bis,null,'absent original end must not use corrected end');
+assert.equal(missing.reduce((n,x)=>n+x.i_min,0),660,'confirmed actual total stays 11 hours');
+assert.equal(missing[0].hinweise.length,0,'identical pending report is not shown twice');
+assert.equal(missing[1].hinweise.length,1,'reviewed old report hidden; new report remains');
+assert.equal(missing[1].hinweise[0].bis,22);
+const printed=P.buildHtml({personIds:[anna],start:'2030-12-11',end:'2030-12-13',nameMode:'clear',onlyActivity:true,detail:'full',header:'minimal',documentMode:'single',graphPage:false});
+assert.match(printed,/17:00–Gehen fehlt/);
+assert.match(printed,/15:10–Gehen fehlt/);
+assert.doesNotMatch(printed,/–00:00/);
+for(const empty of [null,undefined,'','   ']){
+ K.actualShifts[0].original.end=empty;
+ assert.equal(KP.tageRows().find(x=>x.work_date==='2030-12-11').buchungen[0].bis,null);
+ assert.equal(P.counted({start:empty,end:23}),0,'incomplete row cannot create hours');
+}
+K.actualShifts[0].original.start=0;K.actualShifts[0].original.end=1;
+assert.equal(KP.tageRows().find(x=>x.work_date==='2030-12-11').buchungen[0].von,0,'explicit midnight remains valid');
+K.actualInbox.classify=()=>[];
+assert.equal(KP.tageRows().find(x=>x.work_date==='2030-12-13').hinweise.length,2,'changed review/source state reopens old report');
+console.log('✓ Missing raw clock endpoints stay missing, explicit midnight preserved, duplicate/reviewed notes hidden, new reports visible, actual hours unchanged');
