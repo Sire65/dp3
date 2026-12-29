@@ -1,3 +1,8 @@
+## Build 352 – Bestätigte Istzeiten im Club-Kontoauszug
+
+- Nach zentral bestätigter Istzeit-Übernahme aktualisiert DP2 den Club-Kontoauszug direkt, unabhängig vom automatischen Sync-Takt. Speicherung und Veröffentlichung bleiben getrennt: eine fehlgeschlagene Veröffentlichung nimmt keine Bestätigung zurück und erzeugt keine zweite Buchung.
+- Im Istzeiten-Eingang gibt es „Club-Kontoauszug aktualisieren“ zum Nachholen bereits gespeicherter Zeiten. Fehler und ausstehende Speicherung bleiben sichtbar; kein Veröffentlichen bei Speicherkonflikt. Keine neuen Zeiten oder Sollplanänderungen.
+
 ## Build 351 – Fehlende Angaben sofort erkennen
 
 - Istzeitkorrektur mit auswählbaren Begründungen: Stundenzettel, Gespräch, Auf-/Abrunden, erneute Prüfung oder versehentliche Falscheingabe. Eigene Ergänzungen bleiben möglich und werden beim Auswählen nicht gelöscht.
